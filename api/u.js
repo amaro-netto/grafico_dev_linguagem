@@ -11,6 +11,57 @@ const { parseUsername } = require('../lib/validate');
 const { loadCardData } = require('../lib/card-data');
 const { GitHubError } = require('../lib/github');
 const { escapeXml: esc } = require('../lib/error-svg');
+const { desenharMonstro } = require('../lib/monsters');
+const { desenharInsignia } = require('../lib/badges');
+
+function kb(bytes) {
+  if (bytes >= 1024 * 1024) return `${(bytes / 1024 / 1024).toFixed(1).replace('.', ',')} MB`;
+  return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+}
+
+function secaoTime(time, login) {
+  const cards = time.map((m, i) => {
+    const falta = m.proximo
+      ? `Faltam ${kb(m.proximo.min - m.bytes)} de ${esc(m.linguagem)} para virar ${esc(m.proximo.nome)}`
+      : 'Estágio máximo alcançado';
+    return `
+        <li class="mon">
+          <svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="${esc(`${m.nome}, ${m.estagioNome} de ${m.linguagem}`)}">${desenharMonstro(m, `p${i}`)}</svg>
+          <strong>${esc(m.nome)}</strong>
+          <span class="mon-meta">${esc(m.linguagem)} · ${esc(m.estagioNome)} · Nv ${m.nivel}</span>
+          <span class="mon-elemento">Elemento ${esc(m.elemento)}</span>
+          <span class="mon-barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(m.progresso * 100)}" aria-label="${esc(falta)}"><span style="width:${Math.round(m.progresso * 100)}%;background:#${m.cor}"></span></span>
+          <small>${falta}</small>
+        </li>`;
+  }).join('');
+  return `
+    <section class="fig-time" aria-labelledby="titulo-time">
+      <h2 id="titulo-time">Meu time de monstrinhos</h2>
+      <p>Cada linguagem vira um monstrinho que evolui com o código: Ovo, Filhote (50 KB), Adulto (500 KB) e Lendário (5 MB).</p>
+      <ul class="mons">${cards}
+      </ul>
+      <div class="campo fig-copiar">
+        <label for="md-time">Time no README</label>
+        <textarea id="md-time" readonly>${esc(`[![Time de monstrinhos de ${login}](${BASE}/api/team?username=${encodeURIComponent(login)})](${BASE}/u/${encodeURIComponent(login)})`)}</textarea>
+        <button type="button" class="btn btn-secundario" data-copiar="md-time">Copiar Markdown do time</button>
+      </div>
+    </section>`;
+}
+
+function secaoInsignias(conquistadas, bloqueadas) {
+  const item = (ins, bloqueada) => `
+        <li class="ins${bloqueada ? ' bloqueada' : ''}">
+          <svg viewBox="0 0 48 54" width="48" height="54" aria-hidden="true">${desenharInsignia(ins, bloqueada)}</svg>
+          <div><strong>${esc(ins.nome)}${bloqueada ? '' : ` · ${esc(ins.tier.nome)}`}</strong>
+          <small>${bloqueada ? `Bloqueada: faltam ${ins.proximo - ins.valor} ${esc(ins.descricao)}` : ins.mestre ? esc(ins.descricao) : `${ins.valor} ${esc(ins.descricao)}${ins.proximo ? ` · próximo nível em ${ins.proximo}` : ' · nível máximo'}`}</small></div>
+        </li>`;
+  return `
+    <section class="fig-insignias" aria-labelledby="titulo-insignias">
+      <h2 id="titulo-insignias">Insígnias</h2>
+      <ul class="inss">${conquistadas.map((i) => item(i, false)).join('')}${bloqueadas.map((i) => item(i, true)).join('')}
+      </ul>
+    </section>`;
+}
 
 const BASE = process.env.SITE_URL || 'https://grafdev.amaronetto.com.br';
 
@@ -78,7 +129,7 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const { profile, score, languages } = await loadCardData(username, { withAvatar: false });
+    const { profile, score, languages, time, insignias, bloqueadas } = await loadCardData(username, { withAvatar: false });
     if (languages.length === 0) {
       return paginaErro(res, 404, `"${username}" ainda não tem repositórios públicos com código.`, username);
     }
@@ -124,7 +175,7 @@ module.exports = async (req, res) => {
         </div>
         <p><a href="/?username=${u}#gerar">Ver também o gráfico de linguagens de ${esc(profile.login)}</a></p>
       </div>
-    </section>
+    </section>${secaoTime(time, profile.login)}${secaoInsignias(insignias, bloqueadas)}
     <section class="fig-outra">
       <h2>Desafie alguém: veja outra figurinha</h2>
       ${formMinha()}

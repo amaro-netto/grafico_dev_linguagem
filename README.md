@@ -66,6 +66,8 @@ A imagem é gerada na hora por uma função serverless na Vercel, que consulta a
 * 🙈 **Ocultar linguagens:** `hide=HTML,CSS` recalcula os percentuais sem elas.
 * 🧯 **Erros legíveis:** quando algo falha, a própria imagem explica o motivo em vez de aparecer quebrada.
 * 🃏 **Figurinha de dev:** card colecionável com nota de 30 a 99, classe, raridade e 6 atributos, em SVG e PNG.
+* 🐣 **Monstrinhos que evoluem:** cada linguagem vira uma criatura original que vai de Ovo a Lendário conforme o código.
+* 🏅 **Insígnias:** Poliglota, Maratonista, Veterano, Open Source, Influente, Construtor e selos de Mestre por linguagem.
 * 💼 **Pronto pro LinkedIn:** a página `/u/<usuario>` usa a própria figurinha como imagem de compartilhamento.
 * 🔐 **Sem login:** só dados públicos, nenhum token pedido ao usuário.
 
@@ -118,9 +120,11 @@ grafico_dev_linguagem/
 │   ├── card.js               # 🃏 Figurinha em SVG ou PNG (card, og, post)
 │   ├── generate-chart.js     # 🖼️ Rota que devolve o radar em SVG
 │   ├── languages.js          # 📊 Rota que devolve as linguagens em JSON
+│   ├── team.js               # 🐣 Time de monstrinhos (SVG) e monstrinho avulso
 │   └── u.js                  # 💼 Página /u/<usuario> renderizada no servidor
 ├── fonts/                    # 🔤 Inter, Sora e JetBrains Mono (OFL) para o PNG
 ├── lib/
+│   ├── badges.js             # 🏅 Insígnias e selos de mestre
 │   ├── card-data.js          # 🧩 Junta perfil, linguagens, nota e foto
 │   ├── card-score.js         # 🧮 Regras de nota, classe e raridade
 │   ├── card-svg.js           # 🎨 Desenho da figurinha
@@ -129,11 +133,13 @@ grafico_dev_linguagem/
 │   ├── github.js             # 🐙 Busca na API do GitHub, paginação e cache
 │   ├── radar-svg.js          # 🎨 Renderizador do radar e temas
 │   ├── figurinha-template.js # 📄 HTML base da página /u
+│   ├── monsters.js           # 🐣 Nomes, evolução e desenho procedural dos monstrinhos
 │   └── validate.js           # ✅ Validação de usuário, cores e opções
 ├── public/
 │   ├── assets/               # 💅 site.css, app.js (gerador) e consent.js (cookies)
 │   ├── brand/                # 🏷️ Logos oficiais CTRL+3 e Amaro Netto
 │   ├── index.html            # 🏠 Página do gerador
+│   ├── monstros.html         # 🐣 Galeria de monstrinhos
 │   ├── obrigado.html         # 🙏 Como colar no perfil
 │   ├── privacidade.html      # 🔒 Política de privacidade
 │   ├── termos.html           # 📜 Termos de uso
@@ -226,7 +232,31 @@ sequenceDiagram
 
 **Raridade:** Bronze até 64 · Prata 65 a 77 · Ouro 78 a 87 · Lendária a partir de 88.
 
-### **5. 📊 API em JSON**
+### **5. 🐣 Monstrinhos e insígnias**
+
+* Cada linguagem tem um **elemento** (Pixel, Engrenagem, Cristal, Vento, Névoa, Metal, Estrela ou Código) e evolui pelos bytes de código:
+
+| Estágio | Bytes na linguagem | Visual |
+| :--- | :--- | :--- |
+| Ovo | menos de 50 KB | Ovo com manchas na cor da linguagem (racha quando está perto de nascer) |
+| Filhote | 50 KB | Corpo pequeno e redondo |
+| Adulto | 500 KB | Corpo maior, braços e detalhe do elemento |
+| Lendário | 5 MB | Aura, coroa e brilhos; dá o selo de **Mestre** |
+
+* Os desenhos são **gerados por código** (`lib/monsters.js`) a partir da cor do Linguist e de uma semente do nome, então toda linguagem ganha um bicho único e sempre igual. 22 linguagens têm nomes próprios (ex.: Jotinha → Jotarraio → Jotávolt).
+* `GET /api/team?username=amaro-netto` gera o time (até 6) em SVG para o README. `GET /api/team?lang=Rust&stage=3` gera um monstrinho avulso.
+* A figurinha mostra os 3 primeiros do time e até 4 insígnias. A página `/u/<usuario>` mostra o time completo, quanto falta para cada evolução e as insígnias bloqueadas.
+
+| Insígnia | Bronze | Prata | Ouro |
+| :--- | :---: | :---: | :---: |
+| Poliglota (linguagens com 1%+) | 5 | 8 | 12 |
+| Maratonista (repos com push em 90 dias) | 3 | 8 | 15 |
+| Veterano (anos de conta) | 3 | 6 | 10 |
+| Open Source (estrelas) | 10 | 100 | 1000 |
+| Influente (seguidores) | 20 | 200 | 2000 |
+| Construtor (repositórios) | 15 | 40 | 100 |
+
+### **6. 📊 API em JSON**
 
 * `GET /api/languages?username=amaro-netto` devolve `top`, `others`, `languages`, `repoCount` e `totalBytes`, com CORS liberado.
 
@@ -344,8 +374,9 @@ curl -s "https://grafdev.amaronetto.com.br/api/languages?username=amaro-netto"
 
 ## 🧭 **Próximos Passos**
 
-- [ ] **Fase 2:** monstrinhos originais por linguagem (SVG procedural) que evoluem em 4 estágios conforme os bytes.
-- [ ] **Fase 2:** insígnias por conquista (Poliglota, Maratonista, Veterano, Open Source) e selos de mestre por linguagem.
+- [x] **Fase 2:** monstrinhos originais por linguagem (SVG procedural) que evoluem em 4 estágios conforme os bytes.
+- [x] **Fase 2:** insígnias por conquista e selos de mestre por linguagem.
+- [ ] Arte desenhada à mão para os monstrinhos das 10 linguagens mais usadas.
 - [ ] **Fase 3:** duelo entre dois perfis (`/duelo?a=&b=`), ranking por linguagem e temporadas, com opt-in.
 - [ ] Cores oficiais de cada linguagem (padrão Linguist) como opção de tema do radar.
 - [ ] Opção de contar também repositórios de organizações.

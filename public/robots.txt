@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 Allow: /api/card
 Allow: /api/generate-chart
+Allow: /api/team
 Disallow: /api/
 
 User-agent: Googlebot
