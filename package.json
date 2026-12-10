@@ -15,7 +15,7 @@
   "license": "UNLICENSED",
   "main": "api/generate-chart.js",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test test/*.test.js"
   },
   "dependencies": {
     "@resvg/resvg-js": "2.6.2"

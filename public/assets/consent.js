@@ -76,3 +76,24 @@
     });
   });
 })();
+
+// Formulários de duelo: vão direto para /duelo/<a>/<b>.
+(() => {
+  'use strict';
+  const RE = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
+  document.querySelectorAll('form[data-duelo]').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      const campos = [...form.querySelectorAll('input[name=a], input[name=b]')];
+      const valores = campos.map((c) => c.value.trim().replace(/^@/, ''));
+      event.preventDefault();
+      const ruim = campos.find((c, i) => c.type !== 'hidden' && !RE.test(valores[i]));
+      if (ruim || !valores.every((v) => RE.test(v))) {
+        const alvo = ruim || campos.find((c) => c.type !== 'hidden');
+        alvo.setAttribute('aria-invalid', 'true');
+        alvo.focus();
+        return;
+      }
+      window.location.href = `/duelo/${valores.map(encodeURIComponent).join('/')}`;
+    });
+  });
+})();

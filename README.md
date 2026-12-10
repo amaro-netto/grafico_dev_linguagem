@@ -17,6 +17,7 @@
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-Serverless-000000?style=for-the-badge&logo=vercel&logoColor=white)
 ![GitHub API](https://img.shields.io/badge/GitHub-REST%20API-181717?style=for-the-badge&logo=github&logoColor=white)
+![Upstash Redis](https://img.shields.io/badge/Upstash-Redis-00E9A3?style=for-the-badge&logo=upstash&logoColor=black)
 ![Status](https://img.shields.io/badge/Status-Em%20Produ%C3%A7%C3%A3o-brightgreen?style=for-the-badge)
 
 <p>&nbsp;</p>
@@ -86,8 +87,11 @@ graph LR
     A2["/api/languages<br/>JSON"]
     L["lib/github.js<br/>cache 1h"]
     S["lib/radar-svg.js"]
+    D["/duelo e /ranking<br/>páginas no servidor"]
+    I["/api/inscricao<br/>opt-in pelo README"]
   end
   G[(API REST do GitHub)]
+  K[(Upstash Redis<br/>ranking)]
   P -->|fetch| A2
   P -->|prévia img| A1
   R -->|img| A1
@@ -95,6 +99,10 @@ graph LR
   A2 --> L
   A1 --> S
   L -->|repos + languages| G
+  D --> L
+  D --> K
+  I -->|README do perfil| G
+  I --> K
 ```
 
 #### **Tecnologias Utilizadas**
@@ -107,6 +115,7 @@ graph LR
 | Frontend | HTML, CSS e JavaScript puro | Gerador, prévia ao vivo e cópia do código |
 | Figurinha | `lib/card-score.js`, `lib/card-svg.js` | Nota, classe, raridade e desenho do card |
 | PNG | `@resvg/resvg-js` + fontes em `fonts/` | Converte o SVG da figurinha em PNG |
+| Ranking | Upstash Redis (integração da Vercel) | Temporadas mensais em sorted sets; o site funciona sem ele |
 | Métricas | Vercel Web Analytics | Visitas, carregado só após consentimento |
 | Testes | `node --test` | Validação, agregação e renderização |
 
@@ -118,8 +127,11 @@ graph LR
 grafico_dev_linguagem/
 ├── api/
 │   ├── card.js               # 🃏 Figurinha em SVG ou PNG (card, og, post)
+│   ├── duelo.js              # ⚔️ Página /duelo/<a>/<b> e imagem do duelo
 │   ├── generate-chart.js     # 🖼️ Rota que devolve o radar em SVG
+│   ├── inscricao.js          # ✍️ Entrar e sair do ranking (POST, prova pelo README)
 │   ├── languages.js          # 📊 Rota que devolve as linguagens em JSON
+│   ├── ranking.js            # 🏆 Página /ranking (geral, classe, linguagem, temporada)
 │   ├── team.js               # 🐣 Time de monstrinhos (SVG) e monstrinho avulso
 │   └── u.js                  # 💼 Página /u/<usuario> renderizada no servidor
 ├── fonts/                    # 🔤 Inter, Sora e JetBrains Mono (OFL) para o PNG
@@ -128,12 +140,16 @@ grafico_dev_linguagem/
 │   ├── card-data.js          # 🧩 Junta perfil, linguagens, nota e foto
 │   ├── card-score.js         # 🧮 Regras de nota, classe e raridade
 │   ├── card-svg.js           # 🎨 Desenho da figurinha
+│   ├── duel.js               # ⚔️ Regras e desenho do duelo
 │   ├── chart-data.js         # 🧩 Lê os parâmetros e separa top N e "Outras"
 │   ├── error-svg.js          # 🧯 Imagem SVG de erro
 │   ├── github.js             # 🐙 Busca na API do GitHub, paginação e cache
 │   ├── radar-svg.js          # 🎨 Renderizador do radar e temas
 │   ├── figurinha-template.js # 📄 HTML base da página /u
 │   ├── monsters.js           # 🐣 Nomes, evolução e desenho procedural dos monstrinhos
+│   ├── png.js                # 🖨️ Converte SVG em PNG com as fontes do projeto
+│   ├── ranking.js            # 🏆 Temporadas, inscrição e consulta do ranking
+│   ├── store.js              # 🗄️ Cliente REST do Upstash Redis (opcional)
 │   └── validate.js           # ✅ Validação de usuário, cores e opções
 ├── public/
 │   ├── assets/               # 💅 site.css, app.js (gerador) e consent.js (cookies)
@@ -147,7 +163,7 @@ grafico_dev_linguagem/
 │   ├── robots.txt            # 🤖 Regras para buscadores e robôs de IA
 │   ├── sitemap.xml           # 🗺️ Páginas públicas
 │   └── og-image.png          # 🖼️ Imagem de compartilhamento
-├── test/                     # 🧪 Testes com node --test
+├── test/                     # 🧪 Testes com node --test (+ Redis falso em memória)
 ├── docs/img/                 # 📸 Capturas usadas neste README
 ├── vercel.json               # ⚙️ URLs limpas, headers e redirecionamento
 ├── AUTHORS.md                # ⚖️ Autoria
@@ -256,7 +272,17 @@ sequenceDiagram
 | Influente (seguidores) | 20 | 200 | 2000 |
 | Construtor (repositórios) | 15 | 40 | 100 |
 
-### **6. 📊 API em JSON**
+### **6. ⚔️ Duelo e 🏆 ranking**
+
+* **Duelo:** `/duelo/<voce>/<adversario>` coloca as duas figurinhas lado a lado. São 6 rodadas, uma por atributo; quem vence mais rodadas leva, e o empate vai pela nota geral. A imagem do duelo (1200×630) é a prévia do link no LinkedIn e pode ser baixada em PNG. Duelo não grava nada.
+* **Ranking:** `/ranking` mostra a temporada do mês (vira todo dia 1º, horário de Brasília) no geral, por classe e por linguagem (por bytes de código). Dá para voltar às temporadas anteriores.
+* **Só entra quem quer:** a pessoa cola a figurinha (ou o time) no README do perfil (`usuario/usuario`) e clica em **Entrar**. O servidor lê esse README pela API do GitHub para provar que a conta é dela, sem login. Para sair, tira a figurinha do README e clica em **Sair do ranking**.
+* Depois de entrar, a posição se atualiza sozinha sempre que a figurinha é carregada, e aparece na página `/u/<usuario>`.
+* Sem o Upstash configurado, o duelo funciona normalmente e a página do ranking mostra "abre em breve".
+
+<p align="center"><img src="docs/img/duelo.png" alt="Imagem de duelo entre duas figurinhas com placar 2 a 0" width="600"></p>
+
+### **7. 📊 API em JSON**
 
 * `GET /api/languages?username=amaro-netto` devolve `top`, `others`, `languages`, `repoCount` e `totalBytes`, com CORS liberado.
 
@@ -317,6 +343,7 @@ vercel dev
 | Variável | Descrição | Obrigatória |
 | :--- | :--- | :---: |
 | `GITHUB_PAT` | Token do GitHub para subir o limite da API para 5.000 chamadas/hora | — (recomendada em produção) |
+| `KV_REST_API_URL` e `KV_REST_API_TOKEN` | Criadas sozinhas pela integração **Upstash Redis** da Vercel; ligam o ranking. Também aceita `UPSTASH_REDIS_REST_URL` e `UPSTASH_REDIS_REST_TOKEN` | — (sem elas o ranking fica desligado) |
 | `SITE_URL` | Endereço público usado nos links da página `/u` (padrão `https://grafdev.amaronetto.com.br`) | — |
 
 ### **Portas**
@@ -336,6 +363,7 @@ O endereço oficial é **https://grafdev.amaronetto.com.br**. Para configurar:
 3. Espere a Vercel mostrar **Valid Configuration**. O certificado HTTPS é emitido sozinho.
 4. O `vercel.json` redireciona (301) as páginas de `grafdev.vercel.app` para o domínio novo. As imagens em `/api/` continuam respondendo no endereço antigo, para não quebrar READMEs que já usam o link antigo.
 5. Ative o **Analytics** em **Settings → Analytics**.
+6. Para ligar o ranking: no projeto da Vercel, abra **Storage → Create Database → Upstash (Redis)**, escolha o plano gratuito e conecte ao projeto. As variáveis `KV_REST_API_URL` e `KV_REST_API_TOKEN` são criadas sozinhas; faça um novo deploy.
 
 <p>&nbsp;</p>
 
@@ -348,7 +376,8 @@ O endereço oficial é **https://grafdev.amaronetto.com.br**. Para configurar:
 | Token do GitHub | Só no servidor, via variável de ambiente; nunca vai ao navegador |
 | Limite da API | Paginação limitada, 8 chamadas simultâneas e cache de 1 hora |
 | Headers | `nosniff`, `HSTS`, `Referrer-Policy` e `Permissions-Policy` no `vercel.json` |
-| Dados pessoais | Só dados públicos do GitHub; nada é gravado em banco |
+| Dados pessoais | Só dados públicos do GitHub; só quem entra no ranking tem dados gravados, e sair apaga tudo |
+| Ranking | Opt-in provado pelo README do perfil, limite de 20 tentativas por IP por hora, temporadas expiram em ~13 meses |
 | Cookies e métricas | Vercel Web Analytics (sem cookies) carregado só após o aceite no banner |
 | Transparência | Páginas `/privacidade` e `/termos` com contato do responsável |
 
@@ -362,6 +391,8 @@ O endereço oficial é **https://grafdev.amaronetto.com.br**. Para configurar:
 | Imagem diz "Usuário não encontrado" | Usuário digitado errado | Confira o login em `github.com/<usuario>` |
 | Linguagem nova não aparece | Cache de até 1 hora | Espere ou mude um parâmetro da URL para forçar nova consulta |
 | Deploy falha por versão do Node | Projeto configurado com Node antigo | Em **Settings → General**, use Node.js 24.x |
+| Ranking mostra "abre em breve" | Upstash não conectado | Faça o passo 6 de **Domínio e Publicação** e um novo deploy |
+| "Coloque a sua figurinha no README" ao entrar | README do perfil sem o link da figurinha, ou cache do GitHub | Confira o repositório `usuario/usuario` e tente de novo em 1 minuto |
 | Gráfico antigo no README do GitHub | Cache do proxy de imagens do GitHub | Adicione `&v=2` ao fim da URL |
 
 ```bash
@@ -377,7 +408,8 @@ curl -s "https://grafdev.amaronetto.com.br/api/languages?username=amaro-netto"
 - [x] **Fase 2:** monstrinhos originais por linguagem (SVG procedural) que evoluem em 4 estágios conforme os bytes.
 - [x] **Fase 2:** insígnias por conquista e selos de mestre por linguagem.
 - [ ] Arte desenhada à mão para os monstrinhos das 10 linguagens mais usadas.
-- [ ] **Fase 3:** duelo entre dois perfis (`/duelo?a=&b=`), ranking por linguagem e temporadas, com opt-in.
+- [ ] Premiação de fim de temporada (insígnia de Top 10 do mês na figurinha).
+- [ ] Desafio por link: duelo que o adversário aceita e compartilha de volta.
 - [ ] Cores oficiais de cada linguagem (padrão Linguist) como opção de tema do radar.
 - [ ] Opção de contar também repositórios de organizações.
 - [ ] Versão em barras horizontais além do radar.
@@ -406,9 +438,9 @@ A versão atual gera o SVG no próprio servidor, valida tudo o que chega pela UR
 
 ## 📸 **Prévia do Projeto**
 
-| Página do gerador | No celular | Temas | Figurinha |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/img/pagina-gerador.png" alt="Página do gerador do GrafDev no computador" width="300"> | <img src="docs/img/pagina-celular.png" alt="Página do GrafDev no celular" width="150"> | <img src="docs/img/temas.png" alt="Os quatro temas do gráfico de radar" width="300"> | <img src="public/brand/figurinha-exemplo.png" alt="Exemplo de figurinha de dev" width="180"> |
+| Página do gerador | No celular | Temas | Figurinha | Ranking |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="docs/img/pagina-gerador.png" alt="Página do gerador do GrafDev no computador" width="300"> | <img src="docs/img/pagina-celular.png" alt="Página do GrafDev no celular" width="150"> | <img src="docs/img/temas.png" alt="Os quatro temas do gráfico de radar" width="300"> | <img src="public/brand/figurinha-exemplo.png" alt="Exemplo de figurinha de dev" width="180"> | <img src="docs/img/ranking.png" alt="Página do ranking da temporada" width="300"> |
 
 <p>&nbsp;</p>
 
@@ -419,7 +451,7 @@ Este sistema foi arquitetado e desenvolvido do zero, sob medida, para a **CTRL+3
 - **Desenvolvimento e Arquitetura:** Amaro Amarante da Silva Netto / [amaro-netto](https://github.com/amaro-netto)
 - **Empresa responsável:** CTRL+3 · [ctrl3.com.br](https://ctrl3.com.br) · contato@ctrl3.com.br · (21) 2941-0844
 - **Contato do autor:** contato@amaronetto.com.br · [amaronetto.com.br](https://amaronetto.com.br)
-- **Stack Tecnológica:** Node.js 24, funções serverless da Vercel, SVG, resvg (PNG), HTML, CSS e JavaScript.
+- **Stack Tecnológica:** Node.js 24, funções serverless da Vercel, SVG, resvg (PNG), Upstash Redis (ranking), HTML, CSS e JavaScript.
 - **Licenciamento:** O uso, modificação e exploração deste software são de direito exclusivo da CTRL+3. A autoria intelectual da arquitetura de software permanece com o desenvolvedor original, conforme a legislação brasileira de direitos autorais de software (Lei 9.609/1998).
 
 ---

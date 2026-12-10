@@ -55,7 +55,7 @@
       <nav aria-label="Principal">
         <a href="/#figurinha">Figurinha</a>
         <a href="/monstros">Monstrinhos</a>
-        <a href="/#como-funciona">Como funciona</a>
+        <a href="/ranking">Ranking</a>
         <a href="/#perguntas">Perguntas</a>
         <a class="btn btn-primario" href="/#gerar">Gerar meu gráfico</a>
       </nav>
@@ -63,7 +63,7 @@
   </header>
 
   <main id="conteudo" class="container texto">
-    <span class="rotulo">Atualizada em 10/12/2026 (inclui a figurinha de dev)</span>
+    <span class="rotulo">Atualizada em 10/12/2026 (inclui figurinha, duelo e ranking)</span>
     <h1>Política de privacidade</h1>
     <p>O GrafDev é um produto da CTRL+3, com sede em Itaguaí, RJ, responsável pelo tratamento dos dados descritos aqui, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
     <h2>1. Quais dados usamos</h2>
@@ -71,13 +71,15 @@
       <li><strong>Usuário do GitHub que você digita:</strong> usado só para consultar a API pública do GitHub e montar o gráfico. Não pedimos login, senha nem token.</li>
       <li><strong>Dados públicos dos seus repositórios:</strong> nomes e bytes por linguagem, que o próprio GitHub já publica.</li>
       <li><strong>Figurinha de dev:</strong> usa também nome, foto, número de seguidores e data de criação da conta, todos públicos no GitHub. A página <code>/u/usuario</code> só existe quando alguém a abre e mostra apenas esses dados públicos. Para pedir que a sua deixe de ser exibida, escreva para o contato abaixo.</li>
+      <li><strong>Ranking (só se você entrar):</strong> o ranking é opcional. Você entra colocando a figurinha no README do seu perfil e clicando em Entrar. Aí guardamos seu usuário, nome público, nota, classe, raridade, atributos e bytes por linguagem, para montar as tabelas da temporada. Duelos não guardam nada: a comparação é feita na hora.</li>
+      <li><strong>Endereço IP, de forma passageira:</strong> usado só para limitar tentativas de inscrição (no máximo 20 por hora). O contador apaga sozinho em 1 hora.</li>
       <li><strong>Métricas de visita:</strong> se você aceitar, o Vercel Web Analytics registra páginas vistas, país, navegador e tipo de dispositivo de forma agregada, sem cookies e sem identificar você.</li>
       <li><strong>Registros técnicos:</strong> a hospedagem (Vercel) mantém registros de acesso por poucos dias para segurança e funcionamento.</li>
     </ul>
     <h2>2. Por quanto tempo</h2>
-    <p>Os resultados do GitHub ficam em cache por até 1 hora para não repetir consultas. Não guardamos banco de dados com usuários, e sua escolha sobre o aviso de cookies fica salva só no seu navegador.</p>
+    <p>Os resultados do GitHub ficam em cache por até 1 hora para não repetir consultas. Fora do ranking, não guardamos dados de usuários. Quem entra no ranking fica nele até sair: basta tirar a figurinha do README e clicar em "Sair do ranking", o que apaga seus dados da temporada atual. As temporadas antigas apagam sozinhas depois de 13 meses. Sua escolha sobre o aviso de cookies fica salva só no seu navegador.</p>
     <h2>3. Com quem compartilhamos</h2>
-    <p>Com o GitHub (consulta pública da API), com a Vercel (hospedagem e métricas) e com o Google Fonts (carregamento das fontes do site). Não vendemos nem cedemos dados a terceiros.</p>
+    <p>Com o GitHub (consulta pública da API), com a Vercel (hospedagem e métricas), com a Upstash (banco do ranking, contratado pela Vercel) e com o Google Fonts (carregamento das fontes do site). Não vendemos nem cedemos dados a terceiros.</p>
     <h2>4. Seus direitos</h2>
     <p>Você pode pedir confirmação, acesso, correção ou exclusão de dados, e revogar o consentimento a qualquer momento pelo link <em>Preferências de cookies</em> no rodapé.</p>
     <h2>5. Contato</h2>

@@ -216,3 +216,40 @@ code { font-family: var(--font-mono); font-size: .9em; background: var(--grafite
 .galeria h3 { font-family: var(--font-titulo); margin: 0 0 8px; font-size: 17px; }
 .galeria .estagios { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; text-align: center; font-size: 11px; color: #c9d1db; }
 .galeria img { width: 100%; height: auto; }
+
+/* Fase 3: duelo e ranking */
+.duelo { padding: 40px 0 56px; }
+.duelo h1 { font-family: var(--font-titulo); font-size: clamp(28px, 4vw, 44px); margin: 8px 0 4px; }
+.duelo h1 span { color: var(--turquesa); }
+.duelo > img { width: 100%; height: auto; border-radius: var(--raio); border: 1px solid var(--grafite-3); margin: 12px 0 20px; }
+.placar { width: 100%; max-width: 560px; border-collapse: collapse; margin-bottom: 20px; }
+.placar th, .placar td { padding: 8px 10px; border-bottom: 1px solid var(--grafite-3); text-align: center; }
+.placar td { font-family: var(--font-titulo); font-size: 20px; color: var(--cinza); }
+.placar td.vence { color: var(--turquesa); }
+.placar tbody th { font-weight: 600; font-size: 14px; }
+.duelo h2 { margin-top: 32px; }
+.rk-abas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.rk-abas a { padding: 6px 12px; border-radius: 999px; border: 1px solid #2c3642; color: var(--branco); text-decoration: none; font-size: 14px; }
+.rk-abas a[aria-current=page] { border-color: var(--turquesa); color: var(--turquesa); }
+.rk-lang { display: flex; align-items: center; gap: 10px; margin: 8px 0 16px; max-width: 420px; }
+.rk-lang label { white-space: nowrap; font-size: 14px; font-weight: 600; }
+.rk-tabela { width: 100%; border-collapse: collapse; }
+.rk-tabela th, .rk-tabela td { padding: 10px 12px; border-bottom: 1px solid var(--grafite-3); text-align: left; }
+.rk-tabela thead th { font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--cinza); }
+.rk-pos { font-family: var(--font-titulo); font-weight: 800; font-size: 18px; width: 48px; }
+.rk-nota { font-family: var(--font-titulo); font-weight: 800; font-size: 20px; }
+.rk-dev { display: flex; align-items: center; gap: 10px; color: var(--branco); text-decoration: none; }
+.rk-dev img { border-radius: 50%; background: #1E2630; }
+.rk-dev small { display: block; color: var(--cinza); font-size: 12px; }
+.rk-rar { font-family: var(--font-mono); font-size: 12px; padding: 2px 10px; border-radius: 999px; border: 1px solid currentColor; }
+.rk-bronze { color: #e2a86a; } .rk-prata { color: #d5dbe3; } .rk-ouro { color: #ffd76a; } .rk-lendaria { color: #ff6ad5; }
+.rk-temporadas { margin-top: 16px; font-size: 14px; }
+.ranking-entrar { margin-top: 40px; }
+.ranking-entrar li, .ranking-entrar > p { color: #c9d1db; }
+.rk-msg { min-height: 1.4em; margin: 10px 0 4px; }
+.rk-msg.ok { color: var(--turquesa); }
+.rk-msg.erro { color: var(--erro); }
+.fig-posicao { display: inline-block; margin: -8px 0 16px; padding: 6px 12px; border-radius: 999px; background: rgba(0, 214, 201, .12); color: var(--turquesa); font-weight: 600; font-size: 14px; text-decoration: none; }
+@media (max-width: 640px) {
+  .rk-tabela th:nth-child(3), .rk-tabela td:nth-child(3), .rk-tabela th:nth-child(4), .rk-tabela td:nth-child(4) { display: none; }
+}

@@ -22,40 +22,19 @@
 //   download=1            força o download do arquivo
 //   hide=HTML,CSS         oculta linguagens   ·   forks=true  inclui forks
 
-const path = require('path');
-const fs = require('fs');
 const { parseUsername, parseBool, parseList } = require('../lib/validate');
 const { loadCardData } = require('../lib/card-data');
 const { renderCard, renderOg, renderPost } = require('../lib/card-svg');
 const { GitHubError } = require('../lib/github');
 const { sendError } = require('../lib/error-svg');
+const { toPng } = require('../lib/png');
+const ranking = require('../lib/ranking');
 
 const LAYOUTS = {
   card: { render: renderCard, width: 600 },
   og: { render: renderOg, width: 1200 },
   post: { render: renderPost, width: 1080 },
 };
-
-const FONT_DIR = path.join(__dirname, '..', 'fonts');
-let fontFiles = null;
-
-function fonts() {
-  if (!fontFiles) {
-    fontFiles = fs.existsSync(FONT_DIR)
-      ? fs.readdirSync(FONT_DIR).filter((f) => f.endsWith('.ttf')).map((f) => path.join(FONT_DIR, f))
-      : [];
-  }
-  return fontFiles;
-}
-
-function toPng(svg, width) {
-  // Carregado só quando precisa: o SVG não depende dessa biblioteca.
-  const { Resvg } = require('@resvg/resvg-js');
-  return new Resvg(svg, {
-    fitTo: { mode: 'width', value: width },
-    font: { fontFiles: fonts(), loadSystemFonts: false, defaultFontFamily: 'Inter' },
-  }).render().asPng();
-}
 
 module.exports = async (req, res) => {
   const query = req.query || {};
@@ -77,6 +56,9 @@ module.exports = async (req, res) => {
     if (data.languages.length === 0) {
       return sendError(res, 404, `Nenhum repositório público com código encontrado para "${username}".`);
     }
+
+    // Quem está no ranking é atualizado sempre que a figurinha padrão é vista
+    if (!query.hide && !query.forks) await ranking.atualizarSeInscrito(data);
 
     const svg = layout.render(data);
     const body = png ? toPng(svg, layout.width) : svg;

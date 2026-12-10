@@ -55,10 +55,23 @@
     {
       "source": "/u",
       "destination": "/api/u"
+    },
+    {
+      "source": "/duelo/:a/:b",
+      "destination": "/api/duelo?a=:a&b=:b"
+    },
+    {
+      "source": "/ranking",
+      "destination": "/api/ranking"
     }
   ],
   "functions": {
     "api/card.js": {
+      "includeFiles": "fonts/**",
+      "memory": 1024,
+      "maxDuration": 20
+    },
+    "api/duelo.js": {
       "includeFiles": "fonts/**",
       "memory": 1024,
       "maxDuration": 20

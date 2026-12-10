@@ -1,3 +1,18 @@
+/**
+ * @project GrafDev · Gráfico de Linguagens GitHub (grafico_dev_linguagem)
+ * @module Página da figurinha do dev, renderizada no servidor (rota /u)
+ * @author amaro-netto / Amaro Amarante da Silva Netto
+ * @company CTRL+3 · ctrl3.com.br (desenvolvedor da empresa)
+ * @contact contato@amaronetto.com.br
+ * @date 10/12/2026
+ * * SOBRE OS DIREITOS AUTORAIS:
+ * A arquitetura, design estrutural e desenvolvimento deste software foram
+ * realizados pelo autor supracitado. Os direitos patrimoniais e de licença
+ * de uso pertencem à CTRL+3 (ctrl3.com.br).
+ * * Ficam resguardados os direitos morais do autor original, sendo vedada a
+ * remoção deste aviso de autoria do código-fonte (Lei 9.609/1998).
+ */
+
 
 'use strict';
 
@@ -13,6 +28,7 @@ const { GitHubError } = require('../lib/github');
 const { escapeXml: esc } = require('../lib/error-svg');
 const { desenharMonstro } = require('../lib/monsters');
 const { desenharInsignia } = require('../lib/badges');
+const ranking = require('../lib/ranking');
 
 function kb(bytes) {
   if (bytes >= 1024 * 1024) return `${(bytes / 1024 / 1024).toFixed(1).replace('.', ',')} MB`;
@@ -73,6 +89,33 @@ const EXPLICA = {
   EXP: 'anos desde a criação da conta',
   REP: 'repositórios próprios com código',
 };
+
+function formDuelo(a = '') {
+  return `<form class="figurinha-form" action="/api/duelo" method="get" data-duelo>
+        <input type="hidden" name="form" value="1">
+        <input type="hidden" name="a" value="${esc(a)}">
+        <label for="duelo-b" class="skip">Usuário do adversário no GitHub</label>
+        <input type="text" id="duelo-b" name="b" placeholder="usuário do adversário" autocapitalize="off" spellcheck="false" required>
+        <button class="btn btn-primario" type="submit">Duelar</button>
+      </form>`;
+}
+
+// Posição no ranking da temporada. Sem banco configurado ou com erro, some sem quebrar a página.
+async function blocoRanking(login) {
+  if (!ranking.enabled()) return '';
+  try {
+    const pos = await ranking.posicao(login);
+    if (pos) {
+      return `
+        <p class="fig-posicao"><a href="/ranking">#${pos.posicao} de ${pos.total} no ranking de ${esc(ranking.nomeTemporada(ranking.temporadaAtual()))}</a></p>`;
+    }
+    return `
+        <p class="fig-posicao"><a href="/ranking?u=${encodeURIComponent(login)}#entrar">Entrar no ranking da temporada</a></p>`;
+  } catch (error) {
+    console.error('[u] ranking indisponível:', error.message);
+    return '';
+  }
+}
 
 function formMinha(valor = '') {
   return `<form class="figurinha-form" action="/u" method="get" data-figurinha>
@@ -148,6 +191,8 @@ module.exports = async (req, res) => {
     const atributos = score.atributos.map((a) => `
           <li><strong>${a.valor}</strong> <abbr title="${esc(a.nome)}">${a.sigla}</abbr> <span>${esc(a.nome)}: ${esc(EXPLICA[a.sigla])}</span></li>`).join('');
 
+    const posicaoHtml = await blocoRanking(profile.login);
+
     const body = `    <section class="fig-pagina">
       <div class="fig-card">
         <img src="${cardSvg}" alt="Figurinha dev de ${esc(nome)}: ${esc(resumo)}" width="600" height="840">
@@ -155,7 +200,7 @@ module.exports = async (req, res) => {
       <div class="fig-info">
         <span class="rotulo">Figurinha dev · Temporada ${new Date().getFullYear()}</span>
         <h1>${esc(nome)}</h1>
-        <p class="fig-resumo">${esc(resumo)}</p>
+        <p class="fig-resumo">${esc(resumo)}</p>${posicaoHtml}
         <ul class="fig-atributos">${atributos}
         </ul>
         <div class="acoes">
@@ -177,7 +222,10 @@ module.exports = async (req, res) => {
       </div>
     </section>${secaoTime(time, profile.login)}${secaoInsignias(insignias, bloqueadas)}
     <section class="fig-outra">
-      <h2>Desafie alguém: veja outra figurinha</h2>
+      <h2>Desafie alguém para um duelo</h2>
+      <p>Seis rodadas, uma por atributo. Quem vencer mais rodadas leva.</p>
+      ${formDuelo(profile.login)}
+      <h2>Ou veja outra figurinha</h2>
       ${formMinha()}
       <details class="faq-item">
         <summary>Como a nota é calculada?</summary>
@@ -187,7 +235,7 @@ module.exports = async (req, res) => {
 
     res.statusCode = 200;
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=900, stale-while-revalidate=86400');
     return res.end(page({
       title: `Figurinha dev de ${nome}: nota ${score.geral} | GrafDev`.slice(0, 70),
       desc: `${resumo}. Veja os atributos de ${profile.login} no GitHub e gere a sua figurinha de dev grátis.`.slice(0, 160),
