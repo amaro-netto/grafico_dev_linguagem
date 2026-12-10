@@ -17,7 +17,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { parseUsername, parseHex, parseColors, parseBool, parseList, hexToRgba } = require('../lib/validate');
+const { parseUsername, parseHex, parseColors, parseBool, parseList, hexToRgba, parseIntInRange, parseText } = require('../lib/validate');
 const { summarize, hideLanguages } = require('../lib/github');
 const { errorSvg } = require('../lib/error-svg');
 
@@ -68,4 +68,12 @@ test('errorSvg escapa a mensagem', () => {
   const svg = errorSvg('<script>alert(1)</script>');
   assert.ok(!svg.includes('<script>'));
   assert.ok(svg.includes('&lt;script&gt;'));
+});
+
+test('parseIntInRange e parseText', () => {
+  assert.equal(parseIntInRange('4', 3, 8, 5), 4);
+  assert.equal(parseIntInRange('99', 3, 8, 5), 8);
+  assert.equal(parseIntInRange('abc', 3, 8, 5), 5);
+  assert.equal(parseText('  Minhas\n linguagens  '), 'Minhas linguagens');
+  assert.equal(parseText(''), null);
 });

@@ -1,6 +1,6 @@
 /**
  * @project GrafDev · Gráfico de Linguagens GitHub (grafico_dev_linguagem)
- * @module Função serverless que gera o gráfico de radar (Vercel)
+ * @module Função serverless que gera o gráfico de radar em SVG (Vercel)
  * @author amaro-netto / Amaro Amarante da Silva Netto
  * @company CTRL+3 · ctrl3.com.br (desenvolvedor da empresa)
  * @contact contato@amaronetto.com.br
@@ -16,104 +16,51 @@
 'use strict';
 
 // Rota: /api/generate-chart?username=<login>
-// Parâmetros opcionais:
-//   lineColor, fillColor, pointColor, textColor, gridColor, angleLineColor  (hex sem #)
-//   forks=true   inclui repositórios que são fork (padrão: ignora)
-//   hide=HTML,CSS  oculta linguagens e recalcula os percentuais
+// Parâmetros opcionais (todos validados; valor inválido volta ao padrão):
+//   theme=classic|light|dark|ctrl3   tema pronto (padrão: classic)
+//   lineColor, fillColor, pointColor, textColor, gridColor, angleLineColor  (hex, sobrescrevem o tema)
+//   bg=transparent|<hex>             fundo do cartão
+//   count=3..8                       linguagens no radar (padrão: 5)
+//   others=false                     esconde a linha "Outras: ..."
+//   hide=HTML,CSS                    oculta linguagens e recalcula os percentuais
+//   forks=true                       inclui repositórios que são fork
+//   title=Texto                      título personalizado
 
-const QuickChart = require('quickchart-js');
-const { parseUsername, parseColors, parseBool, parseList, hexToRgba } = require('../lib/validate');
-const { getLanguageStats, hideLanguages, GitHubError } = require('../lib/github');
+const { parseChartQuery, loadChartData } = require('../lib/chart-data');
+const { renderRadar } = require('../lib/radar-svg');
+const { GitHubError } = require('../lib/github');
 const { sendError } = require('../lib/error-svg');
 
-const MAX_RADAR_POINTS = 5;
-
-function buildChartConfig(username, top, colors) {
-  const labels = top.map((lang) => lang.name);
-  const data = top.map((lang) => Number(lang.percent.toFixed(1)));
-  // Escala acompanha a maior linguagem (arredondada para cima de 10 em 10),
-  // para o radar não ficar "espremido" quando ninguém passa de 40%.
-  const max = Math.min(100, Math.max(20, Math.ceil(Math.max(...data, 0) / 10) * 10));
-
-  return {
-    type: 'radar',
-    data: {
-      labels,
-      datasets: [{
-        label: '',
-        data,
-        backgroundColor: hexToRgba(colors.fillColor, 0.3),
-        borderColor: `#${colors.lineColor}`,
-        borderWidth: 2,
-        pointBackgroundColor: `#${colors.pointColor}`,
-        pointRadius: 5,
-      }],
-    },
-    options: {
-      layout: { padding: 20 },
-      plugins: {
-        legend: { display: false },
-        title: {
-          display: true,
-          text: `Top ${labels.length} linguagens de ${username}`,
-          font: { size: 20, weight: 'bold', family: 'Arial' },
-          color: `#${colors.textColor}`,
-        },
-      },
-      scales: {
-        r: {
-          min: 0,
-          max,
-          ticks: {
-            stepSize: max / 5,
-            backdropColor: 'transparent',
-            color: `#${colors.textColor}`,
-            font: { size: 12, weight: 'bold' },
-          },
-          pointLabels: { color: `#${colors.textColor}`, font: { size: 14, weight: 'bold' } },
-          grid: { color: hexToRgba(colors.gridColor, 0.3) },
-          angleLines: { color: hexToRgba(colors.angleLineColor, 0.15) },
-        },
-      },
-    },
-  };
-}
-
 module.exports = async (req, res) => {
-  const query = req.query || {};
-  const username = parseUsername(query.username);
+  const opts = parseChartQuery(req.query);
 
-  if (!username) {
+  if (!opts.username) {
     return sendError(res, 400, 'Informe um usuário válido do GitHub em ?username=seu-usuario.');
   }
 
   try {
-    const stats = hideLanguages(
-      await getLanguageStats(username, { includeForks: parseBool(query.forks) }),
-      parseList(query.hide),
-    );
+    const { top, others } = await loadChartData(opts);
 
-    if (stats.languages.length === 0) {
-      return sendError(res, 404, `Nenhum repositório público com código encontrado para "${username}".`);
+    if (top.length === 0) {
+      return sendError(res, 404, `Nenhum repositório público com código encontrado para "${opts.username}".`);
     }
 
-    // Radar precisa de pelo menos 3 eixos; completa com eixos vazios só se faltar.
-    const top = stats.languages.slice(0, MAX_RADAR_POINTS);
+    // O radar precisa de pelo menos 3 eixos: completa com eixos vazios só se faltar.
     while (top.length < 3) top.push({ name: ' '.repeat(top.length + 1), percent: 0 });
 
-    const chart = new QuickChart();
-    chart.setWidth(500);
-    chart.setHeight(500);
-    chart.setBackgroundColor('transparent');
-    chart.setVersion('4');
-    chart.setConfig(buildChartConfig(username, top, parseColors(query)));
-
-    const image = await chart.toBinary();
+    const svg = renderRadar({
+      username: opts.username,
+      top,
+      others: opts.showOthers ? others : [],
+      colors: opts.colors,
+      bg: opts.bg,
+      title: opts.title,
+    });
 
     res.statusCode = 200;
-    res.setHeader('Content-Type', 'image/png');
+    res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
-    return res.end(image);
+    return res.end(svg);
   } catch (error) {
     if (error instanceof GitHubError) {
       return sendError(res, error.status, error.message);
@@ -122,5 +69,3 @@ module.exports = async (req, res) => {
     return sendError(res, 500, 'Erro interno ao gerar o gráfico. Tente novamente em instantes.');
   }
 };
-
-module.exports.buildChartConfig = buildChartConfig;
