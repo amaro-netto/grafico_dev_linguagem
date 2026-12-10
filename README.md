@@ -127,7 +127,7 @@ graph LR
 grafico_dev_linguagem/
 ├── api/
 │   ├── card.js               # 🃏 Figurinha em SVG ou PNG (card, og, post)
-│   ├── duelo.js              # ⚔️ Página /duelo/<a>/<b> e imagem do duelo
+│   ├── duelo.js              # ⚔️ Página /duelo/<a>/<b> e imagem da batalha
 │   ├── generate-chart.js     # 🖼️ Rota que devolve o radar em SVG
 │   ├── inscricao.js          # ✍️ Entrar e sair do ranking (POST, prova pelo README)
 │   ├── languages.js          # 📊 Rota que devolve as linguagens em JSON
@@ -140,7 +140,7 @@ grafico_dev_linguagem/
 │   ├── card-data.js          # 🧩 Junta perfil, linguagens, nota e foto
 │   ├── card-score.js         # 🧮 Regras de nota, classe e raridade
 │   ├── card-svg.js           # 🎨 Desenho da figurinha
-│   ├── duel.js               # ⚔️ Regras e desenho do duelo
+│   ├── duel.js               # ⚔️ Regras da batalha (poder, elementos) e imagem
 │   ├── chart-data.js         # 🧩 Lê os parâmetros e separa top N e "Outras"
 │   ├── error-svg.js          # 🧯 Imagem SVG de erro
 │   ├── github.js             # 🐙 Busca na API do GitHub, paginação e cache
@@ -272,15 +272,18 @@ sequenceDiagram
 | Influente (seguidores) | 20 | 200 | 2000 |
 | Construtor (repositórios) | 15 | 40 | 100 |
 
-### **6. ⚔️ Duelo e 🏆 ranking**
+### **6. ⚔️ Batalha de monstrinhos e 🏆 ranking**
 
-* **Duelo:** `/duelo/<voce>/<adversario>` coloca as duas figurinhas lado a lado. São 6 rodadas, uma por atributo; quem vence mais rodadas leva, e o empate vai pela nota geral. A imagem do duelo (1200×630) é a prévia do link no LinkedIn e pode ser baixada em PNG. Duelo não grava nada.
+* **Batalha de monstrinhos:** `/duelo/<voce>/<adversario>` coloca os 3 primeiros monstrinhos de cada time frente a frente (1º contra 1º, 2º contra 2º, 3º contra 3º). Ganha quem levar mais batalhas; no empate, vale o poder somado. Quem não tem um 2º ou 3º monstrinho perde aquela batalha por W.O.
+* **Poder** = nível do monstrinho + bônus do estágio (Filhote +8, Adulto +16, Lendário +30). Vantagem de elemento dá **+25%**. Não tem sorteio: o mesmo par sempre dá o mesmo resultado, e para virar o jogo é preciso programar mais.
+* **Roda de elementos** (cada um vence o seguinte): Pixel dissipa Névoa · Névoa enferruja Metal · Metal emperra Engrenagem · Engrenagem lapida Cristal · Cristal ofusca Estrela · Estrela guia Vento · Vento embaralha Código · Código renderiza Pixel.
+* A imagem da batalha (1200×630) é a prévia do link no LinkedIn e pode ser baixada em PNG. A página narra cada batalha com o golpe do elemento. Batalha não grava nada.
 * **Ranking:** `/ranking` mostra a temporada do mês (vira todo dia 1º, horário de Brasília) no geral, por classe e por linguagem (por bytes de código). Dá para voltar às temporadas anteriores.
 * **Só entra quem quer:** a pessoa cola a figurinha (ou o time) no README do perfil (`usuario/usuario`) e clica em **Entrar**. O servidor lê esse README pela API do GitHub para provar que a conta é dela, sem login. Para sair, tira a figurinha do README e clica em **Sair do ranking**.
 * Depois de entrar, a posição se atualiza sozinha sempre que a figurinha é carregada, e aparece na página `/u/<usuario>`.
 * Sem o Upstash configurado, o duelo funciona normalmente e a página do ranking mostra "abre em breve".
 
-<p align="center"><img src="docs/img/duelo.png" alt="Imagem de duelo entre duas figurinhas com placar 2 a 0" width="600"></p>
+<p align="center"><img src="docs/img/duelo.png" alt="Batalha de monstrinhos entre dois times com placar 3 a 0" width="600"></p>
 
 ### **7. 📊 API em JSON**
 
@@ -409,7 +412,8 @@ curl -s "https://grafdev.amaronetto.com.br/api/languages?username=amaro-netto"
 - [x] **Fase 2:** insígnias por conquista e selos de mestre por linguagem.
 - [ ] Arte desenhada à mão para os monstrinhos das 10 linguagens mais usadas.
 - [ ] Premiação de fim de temporada (insígnia de Top 10 do mês na figurinha).
-- [ ] Desafio por link: duelo que o adversário aceita e compartilha de volta.
+- [ ] Escolher a escalação (quais 3 monstrinhos entram na batalha).
+- [ ] Desafio por link: batalha que o adversário aceita e compartilha de volta.
 - [ ] Cores oficiais de cada linguagem (padrão Linguist) como opção de tema do radar.
 - [ ] Opção de contar também repositórios de organizações.
 - [ ] Versão em barras horizontais além do radar.

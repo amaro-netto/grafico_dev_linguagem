@@ -1,6 +1,6 @@
 /**
  * @project GrafDev · Gráfico de Linguagens GitHub (grafico_dev_linguagem)
- * @module Testes do duelo, da inscrição e do ranking por temporada
+ * @module Testes da batalha de monstrinhos, da inscrição e do ranking por temporada
  * @author amaro-netto / Amaro Amarante da Silva Netto
  * @company CTRL+3 · ctrl3.com.br (desenvolvedor da empresa)
  * @contact contato@amaronetto.com.br
@@ -19,7 +19,8 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { summarize } = require('../lib/github');
 const { scoreCard } = require('../lib/card-score');
-const { duelar, renderDuel, frase } = require('../lib/duel');
+const { duelar, renderDuel, frase, narrar, poder, temVantagem, RODA, BONUS_ESTAGIO } = require('../lib/duel');
+const { montarTime } = require('../lib/monsters');
 const { temFigurinha } = require('../api/inscricao');
 const ranking = require('../lib/ranking');
 const { instalar } = require('./fake-upstash');
@@ -30,35 +31,60 @@ function dev(login, langs, extra = {}) {
   const stats = summarize(langs, Object.keys(langs).length * 3);
   stats.meta = { stars: extra.stars || 0, recentlyActive: extra.ativos || 0 };
   const profile = { id: 1, login, name: login, followers: extra.seguidores || 0, createdAt: extra.criado || '2020-01-01T00:00:00Z', avatarUrl: '' };
-  return { profile, score: scoreCard(profile, stats, AGORA), languages: stats.languages, time: [] };
+  return { profile, score: scoreCard(profile, stats, AGORA), languages: stats.languages, time: montarTime(stats.languages) };
 }
 
 const forte = dev('forte', { JavaScript: 4e6, TypeScript: 2e6, Python: 1e6, Go: 5e5 }, { stars: 300, ativos: 12, seguidores: 200, criado: '2014-01-01T00:00:00Z' });
 const fraco = dev('fraco', { HTML: 20000 }, { criado: '2025-06-01T00:00:00Z' });
 
-test('duelar: o perfil mais forte vence e o placar soma no máximo 6', () => {
-  const d = duelar(forte, fraco);
-  assert.equal(d.rodadas.length, 6);
-  assert.equal(d.vencedor, 0);
-  assert.ok(d.placar[0] + d.placar[1] <= 6);
-  assert.match(frase(forte, fraco, d), /^forte vence por \d a \d$/);
-  assert.equal(duelar(fraco, forte).vencedor, 1);
+test('roda de elementos: cada um vence o seguinte e fecha o ciclo', () => {
+  assert.equal(RODA.length, 8);
+  RODA.forEach((e, i) => {
+    const prox = RODA[(i + 1) % RODA.length];
+    assert.equal(temVantagem(e, prox), true);
+    assert.equal(temVantagem(prox, e), false);
+  });
+  assert.equal(temVantagem('Pixel', 'Pixel'), false);
 });
 
-test('duelar: espelho dá empate técnico', () => {
+test('poder = nível + bônus do estágio, com +25% de vantagem', () => {
+  const m = (elemento, nivel, estagio) => ({ elemento, nivel, estagio });
+  assert.deepEqual(poder(m('Pixel', 70, 1), m('Metal', 1, 0)), { base: 78, vantagem: false, total: 78 });
+  assert.deepEqual(poder(m('Pixel', 70, 1), m('Névoa', 1, 0)), { base: 78, vantagem: true, total: 98 });
+  assert.equal(poder(m('Código', 90, 3), null).total, 90 + BONUS_ESTAGIO[3]);
+});
+
+test('batalha: time mais forte vence e o resultado não muda entre chamadas', () => {
+  const d = duelar(forte, fraco);
+  assert.equal(d.batalhas.length, 3);
+  assert.equal(d.vencedor, 0);
+  assert.deepEqual(d.placar, [3, 0]);
+  assert.deepEqual(duelar(forte, fraco), d);
+  assert.equal(duelar(fraco, forte).vencedor, 1);
+  assert.match(frase(forte, fraco, d), /^Time de forte vence por 3 a 0$/);
+  assert.match(narrar(d.batalhas[0]), /usa .+ e vence .+ por \d+ a \d+\./);
+});
+
+test('batalha: time menor perde por W.O. a batalha sem lutador', () => {
+  const d = duelar(forte, fraco);
+  const wo = d.batalhas.filter((b) => b.wo);
+  assert.equal(wo.length, 2, 'fraco só tem 1 monstrinho');
+  assert.ok(wo.every((b) => b.vence === 0));
+  assert.match(narrar(wo[0]), /W\.O\./);
+});
+
+test('batalha espelhada dá empate técnico', () => {
   const d = duelar(forte, forte);
-  assert.deepEqual(d.placar, [0, 0]);
   assert.equal(d.vencedor, null);
   assert.equal(frase(forte, forte, d), 'Empate técnico!');
 });
 
 test('renderDuel gera SVG 1200x630 com nomes escapados', () => {
-  const malicioso = dev('x', { Rust: 1e5 });
-  malicioso.profile.name = '<script>';
+  const malicioso = dev('x<script>', { Rust: 1e5 });
   const svg = renderDuel(forte, malicioso);
   assert.match(svg, /^<svg[^>]+width="1200" height="630"/);
   assert.ok(!svg.includes('<script>'));
-  assert.match(svg, /DUELO GRAFDEV/);
+  assert.match(svg, /BATALHA DE MONSTRINHOS/);
 });
 
 test('temFigurinha exige o login exato no README', () => {

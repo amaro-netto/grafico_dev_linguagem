@@ -222,8 +222,8 @@ module.exports = async (req, res) => {
       </div>
     </section>${secaoTime(time, profile.login)}${secaoInsignias(insignias, bloqueadas)}
     <section class="fig-outra">
-      <h2>Desafie alguém para um duelo</h2>
-      <p>Seis rodadas, uma por atributo. Quem vencer mais rodadas leva.</p>
+      <h2>Desafie alguém para uma batalha de monstrinhos</h2>
+      <p>Seus 3 primeiros monstrinhos enfrentam os 3 do adversário. Nível, estágio e elemento decidem cada batalha.</p>
       ${formDuelo(profile.login)}
       <h2>Ou veja outra figurinha</h2>
       ${formMinha()}

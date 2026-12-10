@@ -25,7 +25,8 @@ const { parseUsername } = require('../lib/validate');
 const { loadCardData } = require('../lib/card-data');
 const { GitHubError } = require('../lib/github');
 const { sendError, escapeXml: esc } = require('../lib/error-svg');
-const { duelar, renderDuel, frase } = require('../lib/duel');
+const { duelar, renderDuel, frase, narrar, RODA, fraseVantagem, BONUS_ESTAGIO } = require('../lib/duel');
+const { desenharMonstro } = require('../lib/monsters');
 const { toPng } = require('../lib/png');
 
 const BASE = process.env.SITE_URL || 'https://grafdev.amaronetto.com.br';
@@ -111,23 +112,39 @@ module.exports = async (req, res) => {
     const ub = encodeURIComponent(db.profile.login);
     const canon = `${BASE}/duelo/${ua}/${ub}`;
     const resultado = frase(da, db, d);
-    const textoPost = `Desafiei @${db.profile.login} num duelo de figurinhas dev no GrafDev: ${d.placar[0]} x ${d.placar[1]}! ${resultado}. ⚔️\n` +
-      `Quer duelar comigo? ${BASE}/u/${ua}\n#GrafDev #GitHub #Desenvolvimento`;
+    const textoPost = `Batalha de monstrinhos no GrafDev contra @${db.profile.login}: ${d.placar[0]} x ${d.placar[1]}! ${resultado}. ⚔️\n` +
+      `Meu time: ${da.time.slice(0, 3).map((m) => m.nome).join(', ')}. Quer enfrentar? ${BASE}/u/${ua}\n#GrafDev #GitHub #Desenvolvimento`;
     const linkedin = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canon)}`;
-    const rodadas = d.rodadas.map((r) => `
-          <tr><td class="${r.vence === 0 ? 'vence' : ''}">${r.a}</td><th scope="row">${esc(r.nome)}</th><td class="${r.vence === 1 ? 'vence' : ''}">${r.b}</td></tr>`).join('');
+    const ficha = (m, p, venceu, id) => (m ? `
+            <div class="bt-mon${venceu ? ' vence' : ''}">
+              <svg viewBox="0 0 120 120" width="72" height="72" aria-hidden="true">${desenharMonstro(m, id)}</svg>
+              <div><strong>${esc(m.nome)}</strong>
+              <small>${esc(m.linguagem)} · ${esc(m.estagioNome)} · Nv ${m.nivel} · ${esc(m.elemento)}</small>
+              <span class="bt-poder">${p.total}${p.vantagem ? ' <em>vantagem</em>' : ''}</span></div>
+            </div>` : `
+            <div class="bt-mon vazio"><small>Sem lutador</small></div>`);
+    const batalhas = d.batalhas.map((bt, i) => `
+          <li class="batalha">
+            <span class="rotulo">Batalha ${i + 1}</span>
+            <div class="bt-lados">${ficha(bt.a, bt.pa, bt.vence === 0, `pa${i}`)}
+            <span class="bt-vs" aria-hidden="true">×</span>${ficha(bt.b, bt.pb, bt.vence === 1, `pb${i}`)}
+            </div>
+            <p>${esc(narrar(bt))}</p>
+          </li>`).join('');
+    const roda = RODA.map((e, i) => esc(fraseVantagem(e, RODA[(i + 1) % RODA.length]))).join(' · ');
 
     const body = `    <section class="duelo">
-      <span class="rotulo">Duelo GrafDev</span>
+      <span class="rotulo">Batalha de monstrinhos</span>
       <h1>${esc(da.profile.name)} <span>×</span> ${esc(db.profile.name)}</h1>
       <p class="fig-resumo">${esc(resultado)} (${d.placar[0]} × ${d.placar[1]})</p>
-      <img src="/api/duelo?a=${ua}&amp;b=${ub}&amp;img=1" alt="${esc(`Duelo entre ${da.profile.login} e ${db.profile.login}: ${resultado}`)}" width="1200" height="630">
-      <table class="placar">
-        <caption class="skip">Placar por atributo</caption>
-        <thead><tr><th scope="col"><a href="/u/${ua}">${esc(da.profile.login)}</a></th><th scope="col">Atributo</th><th scope="col"><a href="/u/${ub}">${esc(db.profile.login)}</a></th></tr></thead>
-        <tbody>${rodadas}
-        </tbody>
-      </table>
+      <img src="/api/duelo?a=${ua}&amp;b=${ub}&amp;img=1" alt="${esc(`Batalha de monstrinhos entre ${da.profile.login} e ${db.profile.login}: ${resultado}`)}" width="1200" height="630">
+      <ol class="batalhas">${batalhas}
+      </ol>
+      <details class="faq-item">
+        <summary>Como a batalha funciona?</summary>
+        <p>Cada dev entra com os 3 primeiros monstrinhos do time, que são as linguagens com mais código. Batalha 1 é o 1º contra o 1º, e assim por diante. Poder = nível do monstrinho + bônus do estágio (Filhote +${BONUS_ESTAGIO[1]}, Adulto +${BONUS_ESTAGIO[2]}, Lendário +${BONUS_ESTAGIO[3]}). Quem tem vantagem de elemento ganha 25% a mais. Vence quem levar mais batalhas; no empate, conta o poder somado. Não tem sorteio: para virar o jogo, é só programar mais.</p>
+        <p><strong>Roda de elementos:</strong> ${roda}.</p>
+      </details>
       <div class="acoes">
         <a class="btn btn-primario" href="${linkedin}" target="_blank" rel="noopener">Compartilhar no LinkedIn</a>
         <a class="btn btn-secundario" href="/api/duelo?a=${ua}&amp;b=${ub}&amp;img=1&amp;format=png" download="duelo-${esc(da.profile.login)}-${esc(db.profile.login)}.png">Baixar imagem (PNG)</a>
@@ -146,8 +163,8 @@ module.exports = async (req, res) => {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
     return res.end(page({
-      title: `Duelo: ${da.profile.login} × ${db.profile.login} | GrafDev`.slice(0, 70),
-      desc: `${resultado} (${d.placar[0]} × ${d.placar[1]}) no duelo de figurinhas dev do GrafDev. Desafie alguém também.`.slice(0, 160),
+      title: `Batalha: ${da.profile.login} × ${db.profile.login} | GrafDev`.slice(0, 70),
+      desc: `${resultado} (${d.placar[0]} × ${d.placar[1]}) na batalha de monstrinhos do GrafDev. Desafie alguém também.`.slice(0, 160),
       canon,
       og: `${BASE}/api/duelo?a=${ua}&b=${ub}&img=1&format=png`,
       robots: '<meta name="robots" content="noindex, follow">',

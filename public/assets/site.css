@@ -222,11 +222,21 @@ code { font-family: var(--font-mono); font-size: .9em; background: var(--grafite
 .duelo h1 { font-family: var(--font-titulo); font-size: clamp(28px, 4vw, 44px); margin: 8px 0 4px; }
 .duelo h1 span { color: var(--turquesa); }
 .duelo > img { width: 100%; height: auto; border-radius: var(--raio); border: 1px solid var(--grafite-3); margin: 12px 0 20px; }
-.placar { width: 100%; max-width: 560px; border-collapse: collapse; margin-bottom: 20px; }
-.placar th, .placar td { padding: 8px 10px; border-bottom: 1px solid var(--grafite-3); text-align: center; }
-.placar td { font-family: var(--font-titulo); font-size: 20px; color: var(--cinza); }
-.placar td.vence { color: var(--turquesa); }
-.placar tbody th { font-weight: 600; font-size: 14px; }
+.batalhas { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 14px; }
+.batalha { background: var(--grafite-2, #161C24); border: 1px solid var(--grafite-3); border-radius: var(--raio); padding: 14px 16px; }
+.batalha p { margin: 8px 0 0; color: var(--cinza); font-size: 14px; }
+.bt-lados { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; margin-top: 6px; }
+.bt-vs { font-family: var(--font-titulo); font-size: 24px; color: var(--turquesa); }
+.bt-mon { display: flex; gap: 10px; align-items: center; opacity: .7; }
+.bt-mon.vence { opacity: 1; }
+.bt-mon:last-child { flex-direction: row-reverse; text-align: right; }
+.bt-mon strong { display: block; font-family: var(--font-titulo); }
+.bt-mon small { display: block; color: var(--cinza); font-size: 12px; }
+.bt-poder { display: inline-block; margin-top: 4px; font-family: var(--font-titulo); font-size: 22px; font-weight: 800; }
+.bt-mon.vence .bt-poder { color: var(--turquesa); }
+.bt-poder em { font-family: var(--font-mono, monospace); font-style: normal; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #ffd34d; margin-left: 4px; }
+.bt-mon.vazio { justify-content: center; }
+@media (max-width: 640px) { .bt-lados { grid-template-columns: 1fr; } .bt-vs { text-align: center; } .bt-mon:last-child { flex-direction: row; text-align: left; } }
 .duelo h2 { margin-top: 32px; }
 .rk-abas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .rk-abas a { padding: 6px 12px; border-radius: 999px; border: 1px solid #2c3642; color: var(--branco); text-decoration: none; font-size: 14px; }
