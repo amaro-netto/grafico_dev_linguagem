@@ -263,3 +263,32 @@ code { font-family: var(--font-mono); font-size: .9em; background: var(--grafite
 @media (max-width: 640px) {
   .rk-tabela th:nth-child(3), .rk-tabela td:nth-child(3), .rk-tabela th:nth-child(4), .rk-tabela td:nth-child(4) { display: none; }
 }
+
+/* Três áreas: vitrine, monstrinhos e página do time */
+.ferramentas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding-bottom: 56px; }
+.ferramenta { display: flex; flex-direction: column; gap: 8px; background: var(--grafite-2); border: 1px solid var(--grafite-3); border-radius: var(--raio); padding: 18px; }
+.ferramenta img { width: 100%; height: auto; border-radius: 12px; background: var(--grafite); margin-bottom: 6px; }
+.ferramenta h2 { font-family: var(--font-titulo); margin: 0; font-size: 22px; }
+.ferramenta p { margin: 0 0 8px; color: #c9d1db; flex: 1; }
+.ferramenta .btn { align-self: flex-start; }
+.hero .figurinha-form { margin-top: 22px; max-width: 520px; }
+.estagios-grandes { display: grid; grid-template-columns: repeat(4, minmax(0, 160px)); gap: 14px; margin-top: 12px; }
+.estagios-grandes figure { margin: 0; text-align: center; background: var(--grafite-2); border: 1px solid var(--grafite-3); border-radius: var(--raio); padding: 12px; }
+.estagios-grandes figcaption { font-size: 13px; color: #c9d1db; }
+.roda { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px 16px; }
+.roda li { color: #c9d1db; }
+.roda .el { font-weight: 700; }
+.roda small { display: block; color: var(--cinza); font-size: 12px; }
+.time-pagina { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.time-pagina .fig-card img { border-radius: 18px; }
+.mon { position: relative; }
+.mon-tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--turquesa); }
+.mon-tag.reserva { color: var(--cinza); }
+.mon.lutador { border-color: #00d6c955; }
+.fig-cruzado { color: var(--cinza); font-size: 14px; }
+.rk-mons { display: inline-flex; align-items: center; gap: 4px; }
+.rk-ponto { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+@media (max-width: 860px) {
+  .ferramentas, .time-pagina { grid-template-columns: 1fr; }
+  .estagios-grandes { grid-template-columns: repeat(2, 1fr); }
+}

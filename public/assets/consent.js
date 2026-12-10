@@ -58,11 +58,11 @@
   document.querySelectorAll('[data-ano]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 })();
 
-// Formulários "Ver minha figurinha": vão direto para /u/<usuario>.
+// Formulários "Ver meu time": vão direto para /u/<usuario>.
 (() => {
   'use strict';
   const RE = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
-  document.querySelectorAll('form[data-figurinha]').forEach((form) => {
+  document.querySelectorAll('form[data-time]').forEach((form) => {
     form.addEventListener('submit', (event) => {
       const input = form.querySelector('input[name=username]');
       const user = input.value.trim().replace(/^@/, '');
@@ -77,11 +77,11 @@
   });
 })();
 
-// Formulários de duelo: vão direto para /duelo/<a>/<b>.
+// Formulários de batalha: vão direto para /batalha/<a>/<b>.
 (() => {
   'use strict';
   const RE = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
-  document.querySelectorAll('form[data-duelo]').forEach((form) => {
+  document.querySelectorAll('form[data-batalha]').forEach((form) => {
     form.addEventListener('submit', (event) => {
       const campos = [...form.querySelectorAll('input[name=a], input[name=b]')];
       const valores = campos.map((c) => c.value.trim().replace(/^@/, ''));
@@ -93,7 +93,7 @@
         alvo.focus();
         return;
       }
-      window.location.href = `/duelo/${valores.map(encodeURIComponent).join('/')}`;
+      window.location.href = `/batalha/${valores.map(encodeURIComponent).join('/')}`;
     });
   });
 })();

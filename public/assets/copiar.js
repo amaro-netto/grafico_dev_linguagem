@@ -1,6 +1,6 @@
 /**
  * @project GrafDev · Gráfico de Linguagens GitHub (grafico_dev_linguagem)
- * @module Página da figurinha: copiar textos e ir para outra figurinha
+ * @module Botões de copiar (Markdown e texto do post) com aviso na tela
  * @author amaro-netto / Amaro Amarante da Silva Netto
  * @company CTRL+3 · ctrl3.com.br (desenvolvedor da empresa)
  * @contact contato@amaronetto.com.br

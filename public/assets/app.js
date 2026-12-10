@@ -104,8 +104,8 @@
     const { url, user } = ultimo;
     const alt = `Linguagens mais usadas por ${user} no GitHub`;
     const textos = {
-      md: `[![${alt}](${url})](${location.origin}/)`,
-      html: `<p align="center">\n  <a href="${location.origin}/"><img src="${url}" alt="${alt}" width="500"></a>\n</p>`,
+      md: `[![${alt}](${url})](${location.origin}/grafico)`,
+      html: `<p align="center">\n  <a href="${location.origin}/grafico"><img src="${url}" alt="${alt}" width="500"></a>\n</p>`,
       url,
     };
     saida.value = textos[formato];

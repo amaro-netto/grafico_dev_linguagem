@@ -24,7 +24,7 @@
 
 <div align="center">
   <img src="public/brand/ctrl3-icone.svg" alt="Logo CTRL+3" width="110">
-  <h3>Gere o gráfico de linguagens e a figurinha de dev do seu perfil do GitHub, para o README e o LinkedIn.</h3>
+  <h3>Três formas de mostrar o seu GitHub: gráfico de linguagens para o README, card de dev para o LinkedIn e monstrinhos que evoluem e batalham.</h3>
 
   <a href="https://grafdev.amaronetto.com.br/">
     <img src="https://grafdev.amaronetto.com.br/api/generate-chart?username=amaro-netto&theme=dark" alt="Linguagens mais usadas por amaro-netto no GitHub" width="460">
@@ -55,7 +55,15 @@
 
 ## 📝 **Descrição do Projeto**
 
-O **GrafDev** é uma ferramenta gratuita que transforma os repositórios públicos de um perfil do GitHub num **gráfico de radar** com as linguagens mais usadas, medido em **bytes de código**, do mesmo jeito que o GitHub calcula. O resultado é uma imagem SVG que pode ser colada no `README.md` do perfil, com as demais linguagens listadas logo abaixo do radar.
+O **GrafDev** reúne **três áreas separadas**, cada uma com a sua página, todas a partir dos repositórios públicos de um perfil do GitHub:
+
+| Área | Página | O que entrega |
+| :--- | :--- | :--- |
+| 📊 **Gráfico** | `/grafico` | Radar das linguagens mais usadas, para o README |
+| 🃏 **Card** | `/card` e `/u/<usuario>` | Figurinha com nota, classe, raridade e atributos, para o LinkedIn |
+| 🐣 **Monstrinhos** | `/monstrinhos`, `/time/<usuario>`, `/batalha/<a>/<b>` e `/ranking` | Time de criaturas que evoluem com o código, insígnias, batalhas e ranking |
+
+A página inicial (`/`) é uma vitrine que leva a cada área. O **gráfico** transforma os repositórios num **gráfico de radar** com as linguagens mais usadas, medido em **bytes de código**, do mesmo jeito que o GitHub calcula. O resultado é uma imagem SVG que pode ser colada no `README.md` do perfil, com as demais linguagens listadas logo abaixo do radar.
 
 A imagem é gerada na hora por uma função serverless na Vercel, que consulta a API do GitHub, soma as linguagens e desenha o SVG sem depender de serviços externos de gráficos. Como o código colado no README aponta para essa função, o gráfico acompanha os novos projetos sem nenhuma ação manual. A ideia nasceu dos "troféus" e "stats" dinâmicos de perfil, com foco só nas linguagens e num visual personalizável.
 
@@ -66,10 +74,12 @@ A imagem é gerada na hora por uma função serverless na Vercel, que consulta a
 * 🖼️ **SVG próprio:** imagem nítida em qualquer tela, fundo transparente e sem dependências npm.
 * 🙈 **Ocultar linguagens:** `hide=HTML,CSS` recalcula os percentuais sem elas.
 * 🧯 **Erros legíveis:** quando algo falha, a própria imagem explica o motivo em vez de aparecer quebrada.
-* 🃏 **Figurinha de dev:** card colecionável com nota de 30 a 99, classe, raridade e 6 atributos, em SVG e PNG.
+* 🧭 **Três áreas, um site:** gráfico, card e monstrinhos ficam separados, sem misturar informação.
+* 🃏 **Card de dev:** figurinha com nota de 30 a 99, classe, raridade e 6 atributos, em SVG e PNG.
 * 🐣 **Monstrinhos que evoluem:** cada linguagem vira uma criatura original que vai de Ovo a Lendário conforme o código.
 * 🏅 **Insígnias:** Poliglota, Maratonista, Veterano, Open Source, Influente, Construtor e selos de Mestre por linguagem.
-* 💼 **Pronto pro LinkedIn:** a página `/u/<usuario>` usa a própria figurinha como imagem de compartilhamento.
+* ⚔️ **Batalhas e ranking:** os 3 primeiros monstrinhos de cada time lutam; o ranking da temporada é pelo poder do time.
+* 💼 **Pronto pro LinkedIn:** `/u/<usuario>` e `/time/<usuario>` usam o card e o time como imagem de compartilhamento.
 * 🔐 **Sem login:** só dados públicos, nenhum token pedido ao usuário.
 
 <p>&nbsp;</p>
@@ -87,7 +97,7 @@ graph LR
     A2["/api/languages<br/>JSON"]
     L["lib/github.js<br/>cache 1h"]
     S["lib/radar-svg.js"]
-    D["/duelo e /ranking<br/>páginas no servidor"]
+    D["/u, /time, /batalha e /ranking<br/>páginas no servidor"]
     I["/api/inscricao<br/>opt-in pelo README"]
   end
   G[(API REST do GitHub)]
@@ -127,13 +137,14 @@ graph LR
 grafico_dev_linguagem/
 ├── api/
 │   ├── card.js               # 🃏 Figurinha em SVG ou PNG (card, og, post)
-│   ├── duelo.js              # ⚔️ Página /duelo/<a>/<b> e imagem da batalha
+│   ├── batalha.js            # ⚔️ Página /batalha/<a>/<b> e imagem da batalha
 │   ├── generate-chart.js     # 🖼️ Rota que devolve o radar em SVG
 │   ├── inscricao.js          # ✍️ Entrar e sair do ranking (POST, prova pelo README)
 │   ├── languages.js          # 📊 Rota que devolve as linguagens em JSON
-│   ├── ranking.js            # 🏆 Página /ranking (geral, classe, linguagem, temporada)
-│   ├── team.js               # 🐣 Time de monstrinhos (SVG) e monstrinho avulso
-│   └── u.js                  # 💼 Página /u/<usuario> renderizada no servidor
+│   ├── ranking.js            # 🏆 Página /ranking (geral, elemento, linguagem, temporada)
+│   ├── team.js               # 🐣 Time em SVG/PNG (README e LinkedIn) e monstrinho avulso
+│   ├── time.js               # 🐣 Página /time/<usuario>: time, insígnias e batalha
+│   └── u.js                  # 🃏 Página /u/<usuario>: só o card
 ├── fonts/                    # 🔤 Inter, Sora e JetBrains Mono (OFL) para o PNG
 ├── lib/
 │   ├── badges.js             # 🏅 Insígnias e selos de mestre
@@ -145,17 +156,22 @@ grafico_dev_linguagem/
 │   ├── error-svg.js          # 🧯 Imagem SVG de erro
 │   ├── github.js             # 🐙 Busca na API do GitHub, paginação e cache
 │   ├── radar-svg.js          # 🎨 Renderizador do radar e temas
-│   ├── figurinha-template.js # 📄 HTML base da página /u
+│   ├── linguagens.js         # 🎨 Cores e categorias das linguagens
+│   ├── page-template.js      # 📄 HTML base das páginas do servidor (gerado)
+│   ├── pagina.js             # 📄 Preenche o template (título, OG, scripts)
 │   ├── monsters.js           # 🐣 Nomes, evolução e desenho procedural dos monstrinhos
 │   ├── png.js                # 🖨️ Converte SVG em PNG com as fontes do projeto
 │   ├── ranking.js            # 🏆 Temporadas, inscrição e consulta do ranking
 │   ├── store.js              # 🗄️ Cliente REST do Upstash Redis (opcional)
+│   ├── treinador.js          # 🧩 Junta perfil, time, poder e insígnias
 │   └── validate.js           # ✅ Validação de usuário, cores e opções
 ├── public/
-│   ├── assets/               # 💅 site.css, app.js (gerador) e consent.js (cookies)
-│   ├── brand/                # 🏷️ Logos oficiais CTRL+3 e Amaro Netto
-│   ├── index.html            # 🏠 Página do gerador
-│   ├── monstros.html         # 🐣 Galeria de monstrinhos
+│   ├── assets/               # 💅 site.css, app.js (gerador), copiar.js, ranking.js e consent.js
+│   ├── brand/                # 🏷️ Logos CTRL+3 e Amaro Netto e prévias das 3 áreas
+│   ├── index.html            # 🏠 Vitrine com as 3 áreas
+│   ├── grafico.html          # 📊 Gerador do gráfico
+│   ├── card.html             # 🃏 Apresentação do card
+│   ├── monstrinhos.html      # 🐣 Evolução, batalha, roda de elementos e galeria
 │   ├── obrigado.html         # 🙏 Como colar no perfil
 │   ├── privacidade.html      # 🔒 Política de privacidade
 │   ├── termos.html           # 📜 Termos de uso
@@ -225,17 +241,17 @@ sequenceDiagram
 | `forks` | `true` | Inclui forks |
 | `title` | `Minhas linguagens` | Título personalizado |
 
-### **3. 🧰 Página do gerador**
+### **3. 🧰 Página do gerador (`/grafico`)**
 
 * Formulário com validação e mensagens de erro em cada campo.
 * Prévia ao vivo e código pronto em Markdown, HTML ou só a URL.
 * Link para a página `/obrigado` com o passo a passo de como colar no perfil.
 
-### **4. 🃏 Figurinha de dev**
+### **4. 🃏 Card de dev (`/card`)**
 
 * `GET /api/card?username=amaro-netto` devolve o card 600×840 em SVG.
 * `layout=og` (1200×630) e `layout=post` (1080×1350), com `format=png` para o LinkedIn e `download=1` para baixar.
-* Página `/u/amaro-netto` com o card, os atributos explicados, botão de compartilhar no LinkedIn, texto pronto para o post e Markdown para o README.
+* Página `/u/amaro-netto` só com o card: atributos explicados, botão de compartilhar no LinkedIn, texto pronto para o post e Markdown para o README. Os monstrinhos ficam na área própria.
 
 | Atributo | O que mede | Peso na nota |
 | :--- | :--- | :---: |
@@ -261,7 +277,7 @@ sequenceDiagram
 
 * Os desenhos são **gerados por código** (`lib/monsters.js`) a partir da cor do Linguist e de uma semente do nome, então toda linguagem ganha um bicho único e sempre igual. 22 linguagens têm nomes próprios (ex.: Jotinha → Jotarraio → Jotávolt).
 * `GET /api/team?username=amaro-netto` gera o time (até 6) em SVG para o README. `GET /api/team?lang=Rust&stage=3` gera um monstrinho avulso.
-* A figurinha mostra os 3 primeiros do time e até 4 insígnias. A página `/u/<usuario>` mostra o time completo, quanto falta para cada evolução e as insígnias bloqueadas.
+* A página `/time/<usuario>` mostra o time completo (os 3 primeiros são os lutadores), o poder do time, quanto falta para cada evolução, as insígnias e o formulário de batalha. A imagem 1200×630 do time (`/api/team?username=..&layout=og&format=png`) é a prévia no LinkedIn.
 
 | Insígnia | Bronze | Prata | Ouro |
 | :--- | :---: | :---: | :---: |
@@ -274,14 +290,14 @@ sequenceDiagram
 
 ### **6. ⚔️ Batalha de monstrinhos e 🏆 ranking**
 
-* **Batalha de monstrinhos:** `/duelo/<voce>/<adversario>` coloca os 3 primeiros monstrinhos de cada time frente a frente (1º contra 1º, 2º contra 2º, 3º contra 3º). Ganha quem levar mais batalhas; no empate, vale o poder somado. Quem não tem um 2º ou 3º monstrinho perde aquela batalha por W.O.
+* **Batalha de monstrinhos:** `/batalha/<voce>/<adversario>` coloca os 3 primeiros monstrinhos de cada time frente a frente (1º contra 1º, 2º contra 2º, 3º contra 3º). Ganha quem levar mais batalhas; no empate, vale o poder somado. Quem não tem um 2º ou 3º monstrinho perde aquela batalha por W.O.
 * **Poder** = nível do monstrinho + bônus do estágio (Filhote +8, Adulto +16, Lendário +30). Vantagem de elemento dá **+25%**. Não tem sorteio: o mesmo par sempre dá o mesmo resultado, e para virar o jogo é preciso programar mais.
 * **Roda de elementos** (cada um vence o seguinte): Pixel dissipa Névoa · Névoa enferruja Metal · Metal emperra Engrenagem · Engrenagem lapida Cristal · Cristal ofusca Estrela · Estrela guia Vento · Vento embaralha Código · Código renderiza Pixel.
 * A imagem da batalha (1200×630) é a prévia do link no LinkedIn e pode ser baixada em PNG. A página narra cada batalha com o golpe do elemento. Batalha não grava nada.
-* **Ranking:** `/ranking` mostra a temporada do mês (vira todo dia 1º, horário de Brasília) no geral, por classe e por linguagem (por bytes de código). Dá para voltar às temporadas anteriores.
-* **Só entra quem quer:** a pessoa cola a figurinha (ou o time) no README do perfil (`usuario/usuario`) e clica em **Entrar**. O servidor lê esse README pela API do GitHub para provar que a conta é dela, sem login. Para sair, tira a figurinha do README e clica em **Sair do ranking**.
-* Depois de entrar, a posição se atualiza sozinha sempre que a figurinha é carregada, e aparece na página `/u/<usuario>`.
-* Sem o Upstash configurado, o duelo funciona normalmente e a página do ranking mostra "abre em breve".
+* **Ranking:** `/ranking` mostra a temporada do mês (vira todo dia 1º, horário de Brasília) no geral (poder do time), por elemento (melhor monstrinho daquele elemento) e por linguagem (bytes de código). Dá para voltar às temporadas anteriores.
+* **Só entra quem quer:** a pessoa cola o time de monstrinhos no README do perfil (`usuario/usuario`) e clica em **Entrar**. O servidor lê esse README pela API do GitHub para provar que a conta é dela, sem login. Para sair, tira o time do README e clica em **Sair do ranking**.
+* Depois de entrar, a posição se atualiza sozinha sempre que o time é carregado, e aparece na página `/time/<usuario>`.
+* Sem o Upstash configurado, a batalha funciona normalmente e a página do ranking mostra "abre em breve".
 
 <p align="center"><img src="docs/img/duelo.png" alt="Batalha de monstrinhos entre dois times com placar 3 a 0" width="600"></p>
 
@@ -395,7 +411,7 @@ O endereço oficial é **https://grafdev.amaronetto.com.br**. Para configurar:
 | Linguagem nova não aparece | Cache de até 1 hora | Espere ou mude um parâmetro da URL para forçar nova consulta |
 | Deploy falha por versão do Node | Projeto configurado com Node antigo | Em **Settings → General**, use Node.js 24.x |
 | Ranking mostra "abre em breve" | Upstash não conectado | Faça o passo 6 de **Domínio e Publicação** e um novo deploy |
-| "Coloque a sua figurinha no README" ao entrar | README do perfil sem o link da figurinha, ou cache do GitHub | Confira o repositório `usuario/usuario` e tente de novo em 1 minuto |
+| "Coloque o seu time de monstrinhos no README" ao entrar | README do perfil sem o link do time, ou cache do GitHub | Confira o repositório `usuario/usuario` e tente de novo em 1 minuto |
 | Gráfico antigo no README do GitHub | Cache do proxy de imagens do GitHub | Adicione `&v=2` ao fim da URL |
 
 ```bash
@@ -442,9 +458,9 @@ A versão atual gera o SVG no próprio servidor, valida tudo o que chega pela UR
 
 ## 📸 **Prévia do Projeto**
 
-| Página do gerador | No celular | Temas | Figurinha | Ranking |
+| Início (3 áreas) | Gráfico | Card | Monstrinhos | Ranking |
 | :---: | :---: | :---: | :---: | :---: |
-| <img src="docs/img/pagina-gerador.png" alt="Página do gerador do GrafDev no computador" width="300"> | <img src="docs/img/pagina-celular.png" alt="Página do GrafDev no celular" width="150"> | <img src="docs/img/temas.png" alt="Os quatro temas do gráfico de radar" width="300"> | <img src="public/brand/figurinha-exemplo.png" alt="Exemplo de figurinha de dev" width="180"> | <img src="docs/img/ranking.png" alt="Página do ranking da temporada" width="300"> |
+| <img src="docs/img/inicio.png" alt="Página inicial do GrafDev com as 3 áreas" width="300"> | <img src="docs/img/pagina-gerador.png" alt="Gerador do gráfico de linguagens" width="300"> | <img src="public/brand/figurinha-exemplo.png" alt="Exemplo de card de dev" width="180"> | <img src="docs/img/time.png" alt="Página do time de monstrinhos" width="300"> | <img src="docs/img/ranking.png" alt="Ranking de times da temporada" width="300"> |
 
 <p>&nbsp;</p>
 

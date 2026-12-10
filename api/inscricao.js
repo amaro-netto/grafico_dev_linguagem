@@ -17,13 +17,13 @@
 
 // POST /api/inscricao  { "username": "fulano", "acao": "entrar" | "sair" }
 //
-// Prova de que a conta é da pessoa, sem login: para ENTRAR, a figurinha do
-// GrafDev precisa estar no README do perfil (repositório fulano/fulano).
-// Para SAIR, basta tirar a figurinha do README e pedir a saída.
+// Prova de que a conta é da pessoa, sem login: para ENTRAR, o time de
+// monstrinhos precisa estar no README do perfil (repositório fulano/fulano).
+// Para SAIR, basta tirar o time do README e pedir a saída.
 
 const { parseUsername } = require('../lib/validate');
 const { getProfileReadme, GitHubError } = require('../lib/github');
-const { loadCardData } = require('../lib/card-data');
+const { carregarTreinador } = require('../lib/treinador');
 const ranking = require('../lib/ranking');
 
 function json(res, status, body) {
@@ -42,11 +42,11 @@ async function lerCorpo(req) {
   return texto ? JSON.parse(texto) : {};
 }
 
-/** O README tem a figurinha (ou o time) desse mesmo usuário? */
+/** O README tem o time (ou o link da página) desse mesmo usuário? */
 function temFigurinha(readme, login) {
   const l = String(login).toLowerCase().replace(/[^a-z\d-]/g, '');
-  // O login precisa terminar ali: "ana" não vale para "/u/anabela".
-  const re = new RegExp(`(/api/(card|team)\\?([^\\s)"'\\]]*&(amp;)?)?username=${l}|/u/${l})(?![a-z\\d-])`, 'i');
+  // O login precisa terminar ali: "ana" não vale para "/time/anabela".
+  const re = new RegExp(`(/api/team\\?([^\\s)"'\\]]*&(amp;)?)?username=${l}|/time/${l})(?![a-z\\d-])`, 'i');
   return re.test(String(readme));
 }
 
@@ -76,17 +76,17 @@ module.exports = async (req, res) => {
     if (acao === 'entrar') {
       if (!comFigurinha) {
         return json(res, 403, {
-          error: `Para entrar no ranking, coloque a sua figurinha no README do perfil (repositório ${username}/${username}) e tente de novo.`,
+          error: `Para entrar no ranking, coloque o seu time de monstrinhos no README do perfil (repositório ${username}/${username}) e tente de novo.`,
         });
       }
-      const data = await loadCardData(username, { withAvatar: false });
+      const data = await carregarTreinador(username);
       const resumo = await ranking.entrar(data);
       const pos = await ranking.posicao(username);
       return json(res, 200, { ok: true, mensagem: 'Você está no ranking!', perfil: resumo, ...pos });
     }
 
     if (comFigurinha) {
-      return json(res, 403, { error: 'Para sair, tire primeiro a figurinha do README do seu perfil e tente de novo.' });
+      return json(res, 403, { error: 'Para sair, tire primeiro o time de monstrinhos do README do seu perfil e tente de novo.' });
     }
     await ranking.sair(username);
     return json(res, 200, { ok: true, mensagem: 'Pronto, você saiu do ranking.' });

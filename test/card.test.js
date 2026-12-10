@@ -66,3 +66,10 @@ test('renderCard escapa textos e funciona sem foto', () => {
   assert.ok(renderOg(d).includes('width="1200"'));
   assert.ok(renderPost(d).includes('height="1350"'));
 });
+
+test('o card não mostra monstrinhos nem insígnias (cada área no seu lugar)', () => {
+  const svg = renderCard({ profile: perfil, score: scoreCard(perfil, stats({ JavaScript: 6e6, HTML: 1e6 }, 10)), languages: summarize({ JavaScript: 6e6, HTML: 1e6 }).languages });
+  assert.ok(!svg.includes('MEU TIME'));
+  assert.match(svg, /LINGUAGENS/);
+});
+

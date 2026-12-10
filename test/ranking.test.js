@@ -19,7 +19,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { summarize } = require('../lib/github');
 const { scoreCard } = require('../lib/card-score');
-const { duelar, renderDuel, frase, narrar, poder, temVantagem, RODA, BONUS_ESTAGIO } = require('../lib/duel');
+const { duelar, renderDuel, frase, narrar, poder, poderTime, temVantagem, RODA, BONUS_ESTAGIO } = require('../lib/duel');
 const { montarTime } = require('../lib/monsters');
 const { temFigurinha } = require('../api/inscricao');
 const ranking = require('../lib/ranking');
@@ -31,7 +31,8 @@ function dev(login, langs, extra = {}) {
   const stats = summarize(langs, Object.keys(langs).length * 3);
   stats.meta = { stars: extra.stars || 0, recentlyActive: extra.ativos || 0 };
   const profile = { id: 1, login, name: login, followers: extra.seguidores || 0, createdAt: extra.criado || '2020-01-01T00:00:00Z', avatarUrl: '' };
-  return { profile, score: scoreCard(profile, stats, AGORA), languages: stats.languages, time: montarTime(stats.languages) };
+  const time = montarTime(stats.languages);
+  return { profile, score: scoreCard(profile, stats, AGORA), languages: stats.languages, time, poder: poderTime(time) };
 }
 
 const forte = dev('forte', { JavaScript: 4e6, TypeScript: 2e6, Python: 1e6, Go: 5e5 }, { stars: 300, ativos: 12, seguidores: 200, criado: '2014-01-01T00:00:00Z' });
@@ -87,13 +88,14 @@ test('renderDuel gera SVG 1200x630 com nomes escapados', () => {
   assert.match(svg, /BATALHA DE MONSTRINHOS/);
 });
 
-test('temFigurinha exige o login exato no README', () => {
-  const md = '[![Figurinha](https://grafdev.amaronetto.com.br/api/card?username=Ana)](https://grafdev.amaronetto.com.br/u/Ana)';
+test('inscrição exige o time com o login exato no README', () => {
+  const md = '[![Time](https://grafdev.amaronetto.com.br/api/team?username=Ana)](https://grafdev.amaronetto.com.br/time/Ana)';
   assert.equal(temFigurinha(md, 'ana'), true);
   assert.equal(temFigurinha('![t](/api/team?username=ana&theme=dark)', 'ana'), true);
-  assert.equal(temFigurinha('![c](/api/card?theme=dark&amp;username=ana)', 'ana'), true);
+  assert.equal(temFigurinha('![c](/api/team?max=3&amp;username=ana)', 'ana'), true);
+  assert.equal(temFigurinha('![c](/api/card?username=ana)', 'ana'), false, 'o card não vale para o ranking de times');
   assert.equal(temFigurinha(md, 'an'), false);
-  assert.equal(temFigurinha('/u/anabela', 'ana'), false);
+  assert.equal(temFigurinha('/time/anabela', 'ana'), false);
   assert.equal(temFigurinha('', 'ana'), false);
 });
 
@@ -138,6 +140,18 @@ test('entrar, ordenar, atualizar só inscritos e sair', async (t) => {
   assert.equal(await ranking.inscrito('forte'), false);
   assert.deepEqual(await ranking.posicao('fraco'), { posicao: 1, total: 1 });
   assert.deepEqual((await ranking.listar({ temporada: tp })).map((p) => p.login), ['fraco']);
+});
+
+test('ranking por elemento guarda o melhor monstrinho de cada elemento', async (t) => {
+  const db = instalar();
+  t.after(() => db.desinstalar());
+  await ranking.entrar(forte);
+  await ranking.entrar(fraco);
+  const tp = ranking.temporadaAtual();
+  const pixel = await ranking.listar({ tipo: 'elemento', valor: 'pixel', temporada: tp });
+  assert.ok(pixel.length >= 1);
+  assert.ok(pixel.every((p) => p.melhores.pixel && p.melhores.pixel.poder === Math.round(p.pontos)));
+  assert.ok(ranking.ELEMENTOS.includes('nevoa') && ranking.ELEMENTOS.includes('codigo'));
 });
 
 test('quem sai some também das temporadas antigas', async (t) => {

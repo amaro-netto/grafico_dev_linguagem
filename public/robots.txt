@@ -3,7 +3,7 @@ Allow: /
 Allow: /api/card
 Allow: /api/generate-chart
 Allow: /api/team
-Allow: /api/duelo
+Allow: /api/batalha
 Disallow: /api/
 
 User-agent: Googlebot

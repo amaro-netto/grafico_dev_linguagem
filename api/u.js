@@ -21,65 +21,11 @@
 // A página é montada no servidor para que a imagem de compartilhamento
 // (Open Graph) seja a própria figurinha quando o link é postado no LinkedIn.
 
-const TEMPLATE = require('../lib/figurinha-template');
 const { parseUsername } = require('../lib/validate');
 const { loadCardData } = require('../lib/card-data');
 const { GitHubError } = require('../lib/github');
 const { escapeXml: esc } = require('../lib/error-svg');
-const { desenharMonstro } = require('../lib/monsters');
-const { desenharInsignia } = require('../lib/badges');
-const ranking = require('../lib/ranking');
-
-function kb(bytes) {
-  if (bytes >= 1024 * 1024) return `${(bytes / 1024 / 1024).toFixed(1).replace('.', ',')} MB`;
-  return `${Math.max(1, Math.round(bytes / 1024))} KB`;
-}
-
-function secaoTime(time, login) {
-  const cards = time.map((m, i) => {
-    const falta = m.proximo
-      ? `Faltam ${kb(m.proximo.min - m.bytes)} de ${esc(m.linguagem)} para virar ${esc(m.proximo.nome)}`
-      : 'Estágio máximo alcançado';
-    return `
-        <li class="mon">
-          <svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="${esc(`${m.nome}, ${m.estagioNome} de ${m.linguagem}`)}">${desenharMonstro(m, `p${i}`)}</svg>
-          <strong>${esc(m.nome)}</strong>
-          <span class="mon-meta">${esc(m.linguagem)} · ${esc(m.estagioNome)} · Nv ${m.nivel}</span>
-          <span class="mon-elemento">Elemento ${esc(m.elemento)}</span>
-          <span class="mon-barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(m.progresso * 100)}" aria-label="${esc(falta)}"><span style="width:${Math.round(m.progresso * 100)}%;background:#${m.cor}"></span></span>
-          <small>${falta}</small>
-        </li>`;
-  }).join('');
-  return `
-    <section class="fig-time" aria-labelledby="titulo-time">
-      <h2 id="titulo-time">Meu time de monstrinhos</h2>
-      <p>Cada linguagem vira um monstrinho que evolui com o código: Ovo, Filhote (50 KB), Adulto (500 KB) e Lendário (5 MB).</p>
-      <ul class="mons">${cards}
-      </ul>
-      <div class="campo fig-copiar">
-        <label for="md-time">Time no README</label>
-        <textarea id="md-time" readonly>${esc(`[![Time de monstrinhos de ${login}](${BASE}/api/team?username=${encodeURIComponent(login)})](${BASE}/u/${encodeURIComponent(login)})`)}</textarea>
-        <button type="button" class="btn btn-secundario" data-copiar="md-time">Copiar Markdown do time</button>
-      </div>
-    </section>`;
-}
-
-function secaoInsignias(conquistadas, bloqueadas) {
-  const item = (ins, bloqueada) => `
-        <li class="ins${bloqueada ? ' bloqueada' : ''}">
-          <svg viewBox="0 0 48 54" width="48" height="54" aria-hidden="true">${desenharInsignia(ins, bloqueada)}</svg>
-          <div><strong>${esc(ins.nome)}${bloqueada ? '' : ` · ${esc(ins.tier.nome)}`}</strong>
-          <small>${bloqueada ? `Bloqueada: faltam ${ins.proximo - ins.valor} ${esc(ins.descricao)}` : ins.mestre ? esc(ins.descricao) : `${ins.valor} ${esc(ins.descricao)}${ins.proximo ? ` · próximo nível em ${ins.proximo}` : ' · nível máximo'}`}</small></div>
-        </li>`;
-  return `
-    <section class="fig-insignias" aria-labelledby="titulo-insignias">
-      <h2 id="titulo-insignias">Insígnias</h2>
-      <ul class="inss">${conquistadas.map((i) => item(i, false)).join('')}${bloqueadas.map((i) => item(i, true)).join('')}
-      </ul>
-    </section>`;
-}
-
-const BASE = process.env.SITE_URL || 'https://grafdev.amaronetto.com.br';
+const { BASE, pagina, enviarHtml } = require('../lib/pagina');
 
 const EXPLICA = {
   COD: 'volume de código somado em todos os repositórios',
@@ -90,33 +36,6 @@ const EXPLICA = {
   REP: 'repositórios próprios com código',
 };
 
-function formDuelo(a = '') {
-  return `<form class="figurinha-form" action="/api/duelo" method="get" data-duelo>
-        <input type="hidden" name="form" value="1">
-        <input type="hidden" name="a" value="${esc(a)}">
-        <label for="duelo-b" class="skip">Usuário do adversário no GitHub</label>
-        <input type="text" id="duelo-b" name="b" placeholder="usuário do adversário" autocapitalize="off" spellcheck="false" required>
-        <button class="btn btn-primario" type="submit">Duelar</button>
-      </form>`;
-}
-
-// Posição no ranking da temporada. Sem banco configurado ou com erro, some sem quebrar a página.
-async function blocoRanking(login) {
-  if (!ranking.enabled()) return '';
-  try {
-    const pos = await ranking.posicao(login);
-    if (pos) {
-      return `
-        <p class="fig-posicao"><a href="/ranking">#${pos.posicao} de ${pos.total} no ranking de ${esc(ranking.nomeTemporada(ranking.temporadaAtual()))}</a></p>`;
-    }
-    return `
-        <p class="fig-posicao"><a href="/ranking?u=${encodeURIComponent(login)}#entrar">Entrar no ranking da temporada</a></p>`;
-  } catch (error) {
-    console.error('[u] ranking indisponível:', error.message);
-    return '';
-  }
-}
-
 function formMinha(valor = '') {
   return `<form class="figurinha-form" action="/u" method="get" data-figurinha>
         <input type="hidden" name="form" value="1">
@@ -126,26 +45,13 @@ function formMinha(valor = '') {
       </form>`;
 }
 
-function page({ title, desc, canon, og, robots, body }) {
-  return TEMPLATE
-    .split('%%TITLE%%').join(esc(title))
-    .split('%%DESC%%').join(esc(desc))
-    .split('%%CANON%%').join(esc(canon))
-    .split('%%OGIMG%%').join(esc(og))
-    .split('%%ROBOTS%%').join(robots)
-    .split('%%BODY%%').join(body);
-}
-
 function paginaErro(res, status, mensagem, valor) {
-  res.statusCode = status;
-  res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300');
-  res.end(page({
+  enviarHtml(res, status, pagina({
     title: 'Figurinha não encontrada | GrafDev',
     desc: 'Não foi possível gerar essa figurinha. Tente outro usuário do GitHub.',
-    canon: `${BASE}/`,
-    og: `${BASE}/og-image.png`,
-    robots: '<meta name="robots" content="noindex, follow">',
+    canon: `${BASE}/card`,
+    indexar: false,
+    scripts: ['/assets/copiar.js'],
     body: `    <section class="texto centro">
       <span class="rotulo">Ops</span>
       <h1>Não deu pra gerar essa figurinha.</h1>
@@ -172,7 +78,7 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const { profile, score, languages, time, insignias, bloqueadas } = await loadCardData(username, { withAvatar: false });
+    const { profile, score, languages } = await loadCardData(username, { withAvatar: false });
     if (languages.length === 0) {
       return paginaErro(res, 404, `"${username}" ainda não tem repositórios públicos com código.`, username);
     }
@@ -191,8 +97,6 @@ module.exports = async (req, res) => {
     const atributos = score.atributos.map((a) => `
           <li><strong>${a.valor}</strong> <abbr title="${esc(a.nome)}">${a.sigla}</abbr> <span>${esc(a.nome)}: ${esc(EXPLICA[a.sigla])}</span></li>`).join('');
 
-    const posicaoHtml = await blocoRanking(profile.login);
-
     const body = `    <section class="fig-pagina">
       <div class="fig-card">
         <img src="${cardSvg}" alt="Figurinha dev de ${esc(nome)}: ${esc(resumo)}" width="600" height="840">
@@ -200,7 +104,7 @@ module.exports = async (req, res) => {
       <div class="fig-info">
         <span class="rotulo">Figurinha dev · Temporada ${new Date().getFullYear()}</span>
         <h1>${esc(nome)}</h1>
-        <p class="fig-resumo">${esc(resumo)}</p>${posicaoHtml}
+        <p class="fig-resumo">${esc(resumo)}</p>
         <ul class="fig-atributos">${atributos}
         </ul>
         <div class="acoes">
@@ -218,14 +122,11 @@ module.exports = async (req, res) => {
           <textarea id="md-card" readonly>${esc(markdown)}</textarea>
           <button type="button" class="btn btn-secundario" data-copiar="md-card">Copiar Markdown</button>
         </div>
-        <p><a href="/?username=${u}#gerar">Ver também o gráfico de linguagens de ${esc(profile.login)}</a></p>
+        <p class="fig-cruzado">Veja também <a href="/grafico?username=${u}">o gráfico de linguagens</a> e <a href="/time/${u}">o time de monstrinhos</a> de ${esc(profile.login)}.</p>
       </div>
-    </section>${secaoTime(time, profile.login)}${secaoInsignias(insignias, bloqueadas)}
+    </section>
     <section class="fig-outra">
-      <h2>Desafie alguém para uma batalha de monstrinhos</h2>
-      <p>Seus 3 primeiros monstrinhos enfrentam os 3 do adversário. Nível, estágio e elemento decidem cada batalha.</p>
-      ${formDuelo(profile.login)}
-      <h2>Ou veja outra figurinha</h2>
+      <h2>Veja outra figurinha</h2>
       ${formMinha()}
       <details class="faq-item">
         <summary>Como a nota é calculada?</summary>
@@ -233,17 +134,14 @@ module.exports = async (req, res) => {
       </details>
     </section>`;
 
-    res.statusCode = 200;
-    res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=900, stale-while-revalidate=86400');
-    return res.end(page({
+    return enviarHtml(res, 200, pagina({
       title: `Figurinha dev de ${nome}: nota ${score.geral} | GrafDev`.slice(0, 70),
       desc: `${resumo}. Veja os atributos de ${profile.login} no GitHub e gere a sua figurinha de dev grátis.`.slice(0, 160),
       canon,
       og: `${BASE}/api/card?username=${u}&layout=og&format=png`,
-      robots: '<meta name="robots" content="index, follow, max-image-preview:large">',
+      scripts: ['/assets/copiar.js'],
       body,
-    }));
+    }), 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
   } catch (error) {
     if (error instanceof GitHubError) return paginaErro(res, error.status, error.message, username);
     console.error('[u] erro inesperado:', error);

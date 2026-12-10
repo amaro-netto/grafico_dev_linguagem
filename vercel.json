@@ -45,6 +45,22 @@
       ],
       "destination": "https://grafdev.amaronetto.com.br/$1",
       "permanent": true
+    },
+    {
+      "source": "/monstros",
+      "destination": "/monstrinhos",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "username"
+        }
+      ],
+      "destination": "/grafico",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -57,8 +73,16 @@
       "destination": "/api/u"
     },
     {
-      "source": "/duelo/:a/:b",
-      "destination": "/api/duelo?a=:a&b=:b"
+      "source": "/time/:username",
+      "destination": "/api/time?username=:username"
+    },
+    {
+      "source": "/time",
+      "destination": "/api/time"
+    },
+    {
+      "source": "/batalha/:a/:b",
+      "destination": "/api/batalha?a=:a&b=:b"
     },
     {
       "source": "/ranking",
@@ -71,7 +95,12 @@
       "memory": 1024,
       "maxDuration": 20
     },
-    "api/duelo.js": {
+    "api/batalha.js": {
+      "includeFiles": "fonts/**",
+      "memory": 1024,
+      "maxDuration": 20
+    },
+    "api/team.js": {
       "includeFiles": "fonts/**",
       "memory": 1024,
       "maxDuration": 20

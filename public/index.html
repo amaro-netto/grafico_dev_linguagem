@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   @project GrafDev · Gráfico de Linguagens GitHub (grafico_dev_linguagem)
-  @module Página inicial e gerador
+  @module Página inicial: vitrine das 3 ferramentas
   @author amaro-netto / Amaro Amarante da Silva Netto
   @company CTRL+3 · ctrl3.com.br (desenvolvedor da empresa)
   @contact contato@amaronetto.com.br
@@ -13,8 +13,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GrafDev: gráfico das suas linguagens do GitHub</title>
-  <meta name="description" content="Gere grátis um gráfico de radar com as linguagens do seu perfil do GitHub e cole no README. Atualiza sozinho. Um produto CTRL+3.">
+  <title>GrafDev: gráfico, card e monstrinhos do seu GitHub</title>
+  <meta name="description" content="Três jeitos de mostrar seu código: gráfico de linguagens para o README, card de dev para o LinkedIn e monstrinhos que evoluem e batalham. Grátis.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://grafdev.amaronetto.com.br/">
   <meta name="author" content="Amaro Netto - Profissional de TI &amp; Designer · CTRL+3">
@@ -24,16 +24,16 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="GrafDev · CTRL+3">
-  <meta property="og:title" content="GrafDev: gráfico das suas linguagens do GitHub">
-  <meta property="og:description" content="Gere grátis um gráfico de radar com as linguagens do seu perfil do GitHub e cole no README. Atualiza sozinho. Um produto CTRL+3.">
+  <meta property="og:title" content="GrafDev: gráfico, card e monstrinhos do seu GitHub">
+  <meta property="og:description" content="Três jeitos de mostrar seu código: gráfico de linguagens para o README, card de dev para o LinkedIn e monstrinhos que evoluem e batalham. Grátis.">
   <meta property="og:url" content="https://grafdev.amaronetto.com.br/">
   <meta property="og:image" content="https://grafdev.amaronetto.com.br/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="GrafDev: gráfico das suas linguagens do GitHub">
+  <meta property="og:image:alt" content="GrafDev: gráfico, card e monstrinhos do seu GitHub">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="GrafDev: gráfico das suas linguagens do GitHub">
-  <meta name="twitter:description" content="Gere grátis um gráfico de radar com as linguagens do seu perfil do GitHub e cole no README. Atualiza sozinho. Um produto CTRL+3.">
+  <meta name="twitter:title" content="GrafDev: gráfico, card e monstrinhos do seu GitHub">
+  <meta name="twitter:description" content="Três jeitos de mostrar seu código: gráfico de linguagens para o README, card de dev para o LinkedIn e monstrinhos que evoluem e batalham. Grátis.">
   <meta name="twitter:image" content="https://grafdev.amaronetto.com.br/og-image.png">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/brand/ctrl3-icone.svg">
@@ -88,7 +88,7 @@
       "url": "https://grafdev.amaronetto.com.br/",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Web",
-      "description": "Gerador gratuito de gráfico de radar com as linguagens de programação de um perfil do GitHub, para usar no README.md.",
+      "description": "Ferramentas grátis para o perfil do GitHub: gráfico de linguagens para o README, card de dev para o LinkedIn e monstrinhos das linguagens que evoluem e batalham.",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -101,7 +101,7 @@
     },
     {
       "@type": "Service",
-      "name": "Gráfico de linguagens do GitHub",
+      "name": "GrafDev: gráfico, card e monstrinhos do GitHub",
       "provider": {
         "@id": "https://ctrl3.com.br/#org"
       },
@@ -113,50 +113,42 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "O gráfico se atualiza sozinho?",
+          "name": "O GrafDev é grátis? Preciso fazer login?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sim. A imagem é gerada na hora a partir dos seus repositórios públicos e fica em cache por até 1 hora, então o README mostra sempre dados recentes."
+            "text": "É grátis e não pede login. O GrafDev só lê dados públicos pela API oficial do GitHub. Nenhum token, senha ou permissão é pedido."
           }
         },
         {
           "@type": "Question",
-          "name": "Como as porcentagens são calculadas?",
+          "name": "Qual a diferença entre o gráfico, o card e os monstrinhos?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Somamos os bytes de código de cada linguagem em todos os seus repositórios públicos, como o próprio GitHub mede. Forks e repositórios vazios ficam de fora, a menos que você marque a opção de incluir forks."
+            "text": "O gráfico é um radar com as linguagens que você mais usa, para o README. O card é uma figurinha com nota, classe e raridade, para o LinkedIn. Os monstrinhos transformam cada linguagem numa criatura que evolui com o código, batalha e entra no ranking."
           }
         },
         {
           "@type": "Question",
-          "name": "Posso esconder alguma linguagem?",
+          "name": "As imagens se atualizam sozinhas?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Pode. Escreva os nomes separados por vírgula no campo Ocultar linguagens, por exemplo HTML, CSS. Os percentuais são recalculados sem elas."
+            "text": "Sim. Tudo é gerado na hora a partir dos seus repositórios públicos e fica em cache por até 1 hora, então o README mostra sempre dados recentes."
           }
         },
         {
           "@type": "Question",
-          "name": "Preciso fazer login ou dar acesso ao meu GitHub?",
+          "name": "Como as linguagens são medidas?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Não. O GrafDev só lê dados públicos pela API oficial do GitHub. Nenhum login, token ou permissão é pedido."
+            "text": "Somamos os bytes de código de cada linguagem em todos os seus repositórios públicos, como o próprio GitHub mede. Forks e repositórios vazios ficam de fora."
           }
         },
         {
           "@type": "Question",
-          "name": "O que são os monstrinhos?",
+          "name": "Os monstrinhos são de algum jogo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cada linguagem que você usa vira uma criatura original do GrafDev. Ela nasce como Ovo e evolui para Filhote (50 KB de código), Adulto (500 KB) e Lendário (5 MB). Seu time aparece na figurinha e na página /u/seu-usuario."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "O gráfico funciona no tema escuro do GitHub?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sim. O fundo é transparente por padrão, e você pode escolher os temas claro, escuro ou CTRL+3, ou definir cada cor."
+            "text": "Não. São criaturas originais do GrafDev, desenhadas por código a partir da cor e do elemento de cada linguagem."
           }
         }
       ]
@@ -185,11 +177,11 @@
         <span>GrafDev</span>
       </a>
       <nav aria-label="Principal">
-        <a href="/#figurinha">Figurinha</a>
-        <a href="/monstros">Monstrinhos</a>
+        <a href="/grafico">Gráfico</a>
+        <a href="/card">Card</a>
+        <a href="/monstrinhos">Monstrinhos</a>
         <a href="/ranking">Ranking</a>
-        <a href="/#perguntas">Perguntas</a>
-        <a class="btn btn-primario" href="/#gerar">Gerar meu gráfico</a>
+        <a class="btn btn-primario" href="/#ferramentas">Começar</a>
       </nav>
     </div>
   </header>
@@ -197,139 +189,55 @@
   <main id="conteudo">
     <section class="hero container">
       <span class="rotulo">Para o seu perfil do GitHub</span>
-      <h1>As linguagens que você mais usa, num <em>gráfico que se atualiza sozinho</em>.</h1>
-      <p>Digite seu usuário do GitHub, escolha o visual e copie o código para o seu README.md. Grátis, sem login.</p>
+      <h1>Seu código em <em>três formatos</em>: gráfico, card e monstrinhos.</h1>
+      <p>Escolha por onde começar. Tudo é grátis, sem login e se atualiza sozinho com os seus repositórios públicos.</p>
     </section>
 
-    <section id="gerar" class="container gerador" aria-labelledby="titulo-gerador">
-      <form class="painel" id="form" novalidate>
-        <h2 id="titulo-gerador">Gerar meu gráfico</h2>
-        <div class="campo">
-          <label for="username">Usuário do GitHub</label>
-          <input type="text" id="username" name="username" placeholder="ex.: amaro-netto" autocomplete="username" autocapitalize="off" spellcheck="false" required aria-describedby="erro-username">
-          <p class="erro-campo" id="erro-username" role="alert"></p>
-        </div>
-        <div class="linha">
-          <div class="campo">
-            <label for="theme">Tema</label>
-            <select id="theme" name="theme">
-              <option value="classic">Clássico</option>
-              <option value="light">Claro</option>
-              <option value="dark">Escuro</option>
-              <option value="ctrl3">CTRL+3</option>
-            </select>
-          </div>
-          <div class="campo">
-            <label for="count">Linguagens no radar</label>
-            <select id="count" name="count">
-              <option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option>
-            </select>
-          </div>
-        </div>
-        <div class="campo">
-          <label for="hide">Ocultar linguagens <small>(opcional)</small></label>
-          <input type="text" id="hide" name="hide" placeholder="ex.: HTML, CSS" aria-describedby="erro-hide">
-          <p class="erro-campo" id="erro-hide" role="alert"></p>
-        </div>
-        <label class="check"><input type="checkbox" name="others" checked> Mostrar "Outras" linguagens abaixo do gráfico</label>
-        <label class="check"><input type="checkbox" name="forks"> Incluir repositórios que são fork</label>
-        <label class="check"><input type="checkbox" name="solid"> Fundo sólido (em vez de transparente)</label>
-        <details class="cores">
-          <summary>Personalizar cores</summary>
-          <div class="cores-grade">
-            <label class="cor"><input type="color" name="lineColor" value="#36a2eb" data-cor> Linha</label>
-            <label class="cor"><input type="color" name="fillColor" value="#36a2eb" data-cor> Preenchimento</label>
-            <label class="cor"><input type="color" name="pointColor" value="#36a2eb" data-cor> Pontos</label>
-            <label class="cor"><input type="color" name="textColor" value="#222222" data-cor> Texto</label>
-            <label class="cor"><input type="color" name="gridColor" value="#c8c8c8" data-cor> Grade</label>
-            <label class="cor"><input type="color" name="angleLineColor" value="#000000" data-cor> Eixos</label>
-          </div>
-          <button type="button" class="btn btn-secundario" id="limpar-cores" style="margin-top:12px">Voltar às cores do tema</button>
-        </details>
-        <button type="submit" class="btn btn-primario" id="gerar-btn" style="width:100%">Gerar gráfico</button>
-      </form>
-
-      <div class="resultado">
-        <div class="alerta" id="alerta" role="alert"></div>
-        <div class="previa" id="previa" aria-live="polite" aria-busy="false">
-          <p class="vazio" id="vazio">Seu gráfico aparece aqui. Digite um usuário do GitHub e clique em <strong>Gerar gráfico</strong>.</p>
-          <img id="grafico" alt="" hidden width="500" height="500">
-          <div class="carregando" aria-hidden="true"><div class="spinner"></div></div>
-        </div>
-        <div class="painel codigo" id="codigo" hidden>
-          <div class="abas" role="tablist" aria-label="Formato do código">
-            <button type="button" role="tab" aria-selected="true" data-formato="md">Markdown</button>
-            <button type="button" role="tab" aria-selected="false" data-formato="html">HTML</button>
-            <button type="button" role="tab" aria-selected="false" data-formato="url">Só a URL</button>
-          </div>
-          <label for="saida" class="skip">Código para copiar</label>
-          <textarea id="saida" readonly></textarea>
-          <div class="acoes">
-            <button type="button" class="btn btn-primario" id="copiar">Copiar código</button>
-            <a class="btn btn-secundario" href="/obrigado">Como colar no meu perfil</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="figurinha" class="container figurinha-chamada" aria-labelledby="titulo-figurinha">
-      <div>
-        <span class="rotulo">Novo · Temporada 2026</span>
-        <h2 id="titulo-figurinha">Sua figurinha de dev, pronta pro LinkedIn</h2>
-        <p>Nota geral de 0 a 99, classe (Front, Back, Full Stack, Dados...), raridade Bronze, Prata, Ouro ou Lendária e seus atributos de código. Compare com a galera e poste no feed.</p>
-        <form class="figurinha-form" action="/u" method="get" data-figurinha>
-        <input type="hidden" name="form" value="1">
-          <label for="fig-user" class="skip">Usuário do GitHub</label>
-          <input type="text" id="fig-user" name="username" placeholder="seu usuário do GitHub" autocomplete="username" autocapitalize="off" spellcheck="false" required>
-          <button class="btn btn-primario" type="submit">Ver minha figurinha</button>
-        </form>
-      </div>
-      <img src="/brand/figurinha-exemplo.png" alt="Exemplo de figurinha do GrafDev: nota 81, Full Stack, raridade Ouro" width="300" height="420" loading="lazy">
-    </section>
-
-    <section id="como-funciona" class="container" aria-labelledby="titulo-como">
-      <h2 id="titulo-como">Como funciona</h2>
-      <div class="blocos">
-        <article class="bloco">
-          <h3>1. Lê seus repositórios</h3>
-          <p>Usamos a API pública do GitHub para somar os bytes de código de cada linguagem dos seus repositórios.</p>
-        </article>
-        <article class="bloco">
-          <h3>2. Desenha o radar</h3>
-          <p>As linguagens mais usadas viram um gráfico de radar em SVG, nítido em qualquer tela e com fundo transparente.</p>
-        </article>
-        <article class="bloco">
-          <h3>3. Atualiza sozinho</h3>
-          <p>O código que você cola aponta para o GrafDev, então o gráfico do seu README acompanha seus novos projetos.</p>
-        </article>
-      </div>
+    <section id="ferramentas" class="container ferramentas" aria-label="Ferramentas do GrafDev">
+      <article class="ferramenta">
+        <img src="/brand/previa-grafico.png" alt="Gráfico de radar com as linguagens mais usadas de um perfil do GitHub" width="320" height="200" loading="lazy">
+        <span class="rotulo">Para o README</span>
+        <h2>Gráfico de linguagens</h2>
+        <p>Um radar com as linguagens que você mais usa. Escolha o tema, copie o código e cole no README do perfil.</p>
+        <a class="btn btn-primario" href="/grafico">Gerar meu gráfico</a>
+      </article>
+      <article class="ferramenta">
+        <img src="/brand/previa-card.png" alt="Card de dev com nota 81, classe Full Stack e raridade Ouro" width="320" height="200" loading="lazy">
+        <span class="rotulo">Para o LinkedIn</span>
+        <h2>Card de dev</h2>
+        <p>Sua figurinha com nota de 30 a 99, classe, raridade e seis atributos. Pronta para postar.</p>
+        <a class="btn btn-primario" href="/card">Ver meu card</a>
+      </article>
+      <article class="ferramenta">
+        <img src="/brand/previa-monstrinhos.png" alt="Três monstrinhos de linguagens de programação lado a lado" width="320" height="200" loading="lazy">
+        <span class="rotulo">Para jogar</span>
+        <h2>Monstrinhos</h2>
+        <p>Cada linguagem vira uma criatura que evolui com o código. Monte seu time, batalhe e suba no ranking.</p>
+        <a class="btn btn-primario" href="/monstrinhos">Montar meu time</a>
+      </article>
     </section>
 
     <section id="perguntas" class="container faq" aria-labelledby="titulo-faq">
       <h2 id="titulo-faq">Perguntas frequentes</h2>
       <details>
-        <summary>O gráfico se atualiza sozinho?</summary>
-        <p>Sim. A imagem é gerada na hora a partir dos seus repositórios públicos e fica em cache por até 1 hora, então o README mostra sempre dados recentes.</p>
+        <summary>O GrafDev é grátis? Preciso fazer login?</summary>
+        <p>É grátis e não pede login. O GrafDev só lê dados públicos pela API oficial do GitHub. Nenhum token, senha ou permissão é pedido.</p>
       </details>
       <details>
-        <summary>Como as porcentagens são calculadas?</summary>
-        <p>Somamos os bytes de código de cada linguagem em todos os seus repositórios públicos, como o próprio GitHub mede. Forks e repositórios vazios ficam de fora, a menos que você marque a opção de incluir forks.</p>
+        <summary>Qual a diferença entre o gráfico, o card e os monstrinhos?</summary>
+        <p>O gráfico é um radar com as linguagens que você mais usa, para o README. O card é uma figurinha com nota, classe e raridade, para o LinkedIn. Os monstrinhos transformam cada linguagem numa criatura que evolui com o código, batalha e entra no ranking.</p>
       </details>
       <details>
-        <summary>Posso esconder alguma linguagem?</summary>
-        <p>Pode. Escreva os nomes separados por vírgula no campo Ocultar linguagens, por exemplo HTML, CSS. Os percentuais são recalculados sem elas.</p>
+        <summary>As imagens se atualizam sozinhas?</summary>
+        <p>Sim. Tudo é gerado na hora a partir dos seus repositórios públicos e fica em cache por até 1 hora, então o README mostra sempre dados recentes.</p>
       </details>
       <details>
-        <summary>Preciso fazer login ou dar acesso ao meu GitHub?</summary>
-        <p>Não. O GrafDev só lê dados públicos pela API oficial do GitHub. Nenhum login, token ou permissão é pedido.</p>
+        <summary>Como as linguagens são medidas?</summary>
+        <p>Somamos os bytes de código de cada linguagem em todos os seus repositórios públicos, como o próprio GitHub mede. Forks e repositórios vazios ficam de fora.</p>
       </details>
       <details>
-        <summary>O que são os monstrinhos?</summary>
-        <p>Cada linguagem que você usa vira uma criatura original do GrafDev. Ela nasce como Ovo e evolui para Filhote (50 KB de código), Adulto (500 KB) e Lendário (5 MB). Seu time aparece na figurinha e na página /u/seu-usuario.</p>
-      </details>
-      <details>
-        <summary>O gráfico funciona no tema escuro do GitHub?</summary>
-        <p>Sim. O fundo é transparente por padrão, e você pode escolher os temas claro, escuro ou CTRL+3, ou definir cada cor.</p>
+        <summary>Os monstrinhos são de algum jogo?</summary>
+        <p>Não. São criaturas originais do GrafDev, desenhadas por código a partir da cor e do elemento de cada linguagem.</p>
       </details>
     </section>
   </main>
@@ -377,7 +285,7 @@
     </div>
   </footer>
   <div class="cta-fixo">
-    <a class="btn btn-primario" href="/#gerar">Gerar meu gráfico</a>
+    <a class="btn btn-primario" href="/#ferramentas">Começar agora</a>
   </div>
 
   <div class="cookies" id="cookies" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
@@ -388,7 +296,5 @@
     </div>
   </div>
   <script src="/assets/consent.js" defer></script>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="/assets/app.js" defer></script>
 </body>
 </html>

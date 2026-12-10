@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<!--
+  @project GrafDev · Gráfico de Linguagens GitHub (grafico_dev_linguagem)
+  @module Card de dev: apresentação e formulário
+  @author amaro-netto / Amaro Amarante da Silva Netto
+  @company CTRL+3 · ctrl3.com.br (desenvolvedor da empresa)
+  @contact contato@amaronetto.com.br
+  @date 10/12/2026
+  * Direitos patrimoniais: CTRL+3. Ficam resguardados os direitos morais do
+  * autor original, sendo vedada a remoção deste aviso (Lei 9.609/1998).
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Card de dev: sua figurinha do GitHub | GrafDev</title>
+  <meta name="description" content="Gere seu card de dev com nota, classe, raridade e atributos tirados do GitHub. Pronto para o LinkedIn e o README. Grátis.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://grafdev.amaronetto.com.br/card">
+  <meta name="author" content="Amaro Netto - Profissional de TI &amp; Designer · CTRL+3">
+  <meta name="generator" content="Amaro Netto · CTRL+3">
+  <meta name="copyright" content="CTRL+3 · ctrl3.com.br">
+  <meta name="theme-color" content="#101820">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="GrafDev · CTRL+3">
+  <meta property="og:title" content="Card de dev: sua figurinha do GitHub | GrafDev">
+  <meta property="og:description" content="Gere seu card de dev com nota, classe, raridade e atributos tirados do GitHub. Pronto para o LinkedIn e o README. Grátis.">
+  <meta property="og:url" content="https://grafdev.amaronetto.com.br/card">
+  <meta property="og:image" content="https://grafdev.amaronetto.com.br/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Card de dev: sua figurinha do GitHub | GrafDev">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Card de dev: sua figurinha do GitHub | GrafDev">
+  <meta name="twitter:description" content="Gere seu card de dev com nota, classe, raridade e atributos tirados do GitHub. Pronto para o LinkedIn e o README. Grátis.">
+  <meta name="twitter:image" content="https://grafdev.amaronetto.com.br/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/brand/ctrl3-icone.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Sora:wght@600;700&amp;display=swap">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ctrl3.com.br/#org",
+      "name": "CTRL+3",
+      "url": "https://ctrl3.com.br",
+      "logo": "https://grafdev.amaronetto.com.br/brand/ctrl3-icone.svg",
+      "email": "contato@ctrl3.com.br",
+      "telephone": "+55-21-2941-0844",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Itaguaí",
+        "addressRegion": "RJ",
+        "addressCountry": "BR"
+      },
+      "sameAs": [
+        "https://ctrl3.com.br",
+        "https://github.com/amaro-netto",
+        "https://amaronetto.com.br"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://grafdev.amaronetto.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Card de dev",
+          "item": "https://grafdev.amaronetto.com.br/card"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="container">
+      <a class="marca" href="/" aria-label="GrafDev, página inicial">
+        <img src="/brand/ctrl3-icone.svg" alt="" width="30" height="30">
+        <span>GrafDev</span>
+      </a>
+      <nav aria-label="Principal">
+        <a href="/grafico">Gráfico</a>
+        <a href="/card">Card</a>
+        <a href="/monstrinhos">Monstrinhos</a>
+        <a href="/ranking">Ranking</a>
+        <a class="btn btn-primario" href="/#ferramentas">Começar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container">
+    <section class="figurinha-chamada" style="margin-top:40px">
+      <div>
+        <span class="rotulo">Card de dev · Temporada 2026</span>
+        <h1>Sua figurinha de dev, pronta pro LinkedIn</h1>
+        <p>Nota de 30 a 99, classe (Front, Back, Full Stack, Dados...), raridade Bronze, Prata, Ouro ou Lendária e seis atributos tirados do seu GitHub: Código, Atividade, Variedade, Popularidade, Experiência e Repositórios.</p>
+        <form class="figurinha-form" action="/u" method="get" data-figurinha>
+          <input type="hidden" name="form" value="1">
+          <label for="fig-user" class="skip">Usuário do GitHub</label>
+          <input type="text" id="fig-user" name="username" placeholder="seu usuário do GitHub" autocomplete="username" autocapitalize="off" spellcheck="false" required>
+          <button class="btn btn-primario" type="submit">Ver meu card</button>
+        </form>
+      </div>
+      <img src="/brand/figurinha-exemplo.png" alt="Exemplo de card do GrafDev: nota 81, Full Stack, raridade Ouro" width="300" height="420">
+    </section>
+
+    <section class="blocos" aria-label="Como o card funciona">
+      <article class="bloco">
+        <h3>Nota e raridade</h3>
+        <p>Bronze até 64, Prata de 65 a 77, Ouro de 78 a 87 e Lendária a partir de 88.</p>
+      </article>
+      <article class="bloco">
+        <h3>Classe</h3>
+        <p>Vem do peso das linguagens: HTML e CSS puxam pro Front, PHP e Go pro Back, Python e SQL pra Dados.</p>
+      </article>
+      <article class="bloco">
+        <h3>Para postar</h3>
+        <p>Baixe em PNG no formato de post, copie o texto pronto e compartilhe no LinkedIn com um clique.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape-grade">
+        <section class="autor" aria-labelledby="autor-nome">
+          <div class="autor-foto">
+            <img src="https://github.com/amaro-netto.png?size=160" alt="Foto de Amaro Netto" width="76" height="76" loading="lazy">
+          </div>
+          <div>
+            <span class="rotulo">Idealizado e desenvolvido por</span>
+            <h3 id="autor-nome">Amaro Netto</h3>
+            <p>Profissional de TI &amp; Designer · CTRL+3 · Itaguaí, RJ</p>
+            <ul>
+              <li><a href="https://amaronetto.com.br" target="_blank" rel="noopener noreferrer" title="Site: amaronetto.com.br" aria-label="Site: amaronetto.com.br"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></a></li>
+              <li><a href="https://github.com/amaro-netto" target="_blank" rel="noopener noreferrer" title="GitHub: amaro-netto" aria-label="GitHub: amaro-netto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a></li>
+              <li><a href="https://www.linkedin.com/in/amarosilvanetto" target="_blank" rel="noopener noreferrer" title="LinkedIn: in/amarosilvanetto" aria-label="LinkedIn: in/amarosilvanetto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></a></li>
+              <li><a href="https://www.instagram.com/amaronetto.ti" target="_blank" rel="noopener noreferrer" title="Instagram: @amaronetto.ti" aria-label="Instagram: @amaronetto.ti"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zM16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4zM17.5 6.5h.01"/></svg></a></li>
+              <li><a href="mailto:contato@amaronetto.com.br" title="E-mail: contato@amaronetto.com.br" aria-label="E-mail: contato@amaronetto.com.br"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6"/></svg></a></li>
+              <li><a href="https://wa.me/5521964039120" target="_blank" rel="noopener noreferrer" title="WhatsApp: (21) 96403-9120" aria-label="WhatsApp: (21) 96403-9120"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a></li>
+            </ul>
+          </div>
+          <img class="autor-logo" src="/brand/amaro-netto-simbolo-branco.svg" alt="Logo Amaro Netto" width="34" height="27" loading="lazy">
+        </section>
+        <div class="empresa">
+          <img src="/brand/ctrl3-logo-negativo.svg" alt="CTRL+3" width="132" height="26" loading="lazy">
+          <p class="rotulo">Um produto CTRL+3</p>
+          <address>
+            <a href="https://ctrl3.com.br" target="_blank" rel="noopener">ctrl3.com.br</a><br>
+            <a href="mailto:contato@ctrl3.com.br">contato@ctrl3.com.br</a><br>
+            <a href="tel:+552129410844">(21) 2941-0844</a><br>
+            Itaguaí, RJ, Brasil
+          </address>
+        </div>
+      </div>
+      <div class="rodape-links">
+        <span>© <span data-ano>2026</span> CTRL+3 · Desenvolvido por <a href="https://amaronetto.com.br" target="_blank" rel="noopener">Amaro Netto</a> · <a href="https://ctrl3.com.br" target="_blank" rel="noopener">CTRL+3</a></span>
+        <a href="/privacidade">Privacidade</a>
+        <a href="/termos">Termos de uso</a>
+        <a href="https://github.com/amaro-netto/grafico_dev_linguagem" target="_blank" rel="noopener">Código no GitHub</a>
+        <button type="button" class="btn-link" data-abrir-cookies style="background:none;border:0;color:var(--branco);font:inherit;text-decoration:underline;cursor:pointer;padding:0">Preferências de cookies</button>
+      </div>
+    </div>
+  </footer>
+  <div class="cta-fixo">
+    <a class="btn btn-primario" href="/card#fig-user">Ver meu card</a>
+  </div>
+
+  <div class="cookies" id="cookies" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
+    <p>Usamos o Vercel Web Analytics, sem cookies de rastreamento, só para contar visitas e melhorar o site. Você pode aceitar ou recusar. Saiba mais na <a href="/privacidade">política de privacidade</a>.</p>
+    <div class="acoes">
+      <button type="button" class="btn btn-primario" data-consentir="sim">Aceitar</button>
+      <button type="button" class="btn btn-secundario" data-consentir="nao">Recusar</button>
+    </div>
+  </div>
+  <script src="/assets/consent.js" defer></script>
+</body>
+</html>

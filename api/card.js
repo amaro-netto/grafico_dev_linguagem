@@ -28,7 +28,6 @@ const { renderCard, renderOg, renderPost } = require('../lib/card-svg');
 const { GitHubError } = require('../lib/github');
 const { sendError } = require('../lib/error-svg');
 const { toPng } = require('../lib/png');
-const ranking = require('../lib/ranking');
 
 const LAYOUTS = {
   card: { render: renderCard, width: 600 },
@@ -57,8 +56,6 @@ module.exports = async (req, res) => {
       return sendError(res, 404, `Nenhum repositório público com código encontrado para "${username}".`);
     }
 
-    // Quem está no ranking é atualizado sempre que a figurinha padrão é vista
-    if (!query.hide && !query.forks) await ranking.atualizarSeInscrito(data);
 
     const svg = layout.render(data);
     const body = png ? toPng(svg, layout.width) : svg;

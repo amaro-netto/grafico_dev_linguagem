@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   @project GrafDev · Gráfico de Linguagens GitHub (grafico_dev_linguagem)
-  @module Galeria de monstrinhos
+  @module Monstrinhos: apresentação, regras da batalha e galeria
   @author amaro-netto / Amaro Amarante da Silva Netto
   @company CTRL+3 · ctrl3.com.br (desenvolvedor da empresa)
   @contact contato@amaronetto.com.br
@@ -13,10 +13,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Monstrinhos das linguagens | GrafDev</title>
-  <meta name="description" content="Conheça as criaturas do GrafDev: cada linguagem do GitHub vira um monstrinho que evolui de Ovo a Lendário conforme o seu código.">
+  <title>Monstrinhos das linguagens do GitHub | GrafDev</title>
+  <meta name="description" content="Cada linguagem do seu GitHub vira um monstrinho original que evolui com o código. Monte seu time, batalhe com a galera e suba no ranking.">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://grafdev.amaronetto.com.br/monstros">
+  <link rel="canonical" href="https://grafdev.amaronetto.com.br/monstrinhos">
   <meta name="author" content="Amaro Netto - Profissional de TI &amp; Designer · CTRL+3">
   <meta name="generator" content="Amaro Netto · CTRL+3">
   <meta name="copyright" content="CTRL+3 · ctrl3.com.br">
@@ -24,16 +24,16 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="GrafDev · CTRL+3">
-  <meta property="og:title" content="Monstrinhos das linguagens | GrafDev">
-  <meta property="og:description" content="Conheça as criaturas do GrafDev: cada linguagem do GitHub vira um monstrinho que evolui de Ovo a Lendário conforme o seu código.">
-  <meta property="og:url" content="https://grafdev.amaronetto.com.br/monstros">
+  <meta property="og:title" content="Monstrinhos das linguagens do GitHub | GrafDev">
+  <meta property="og:description" content="Cada linguagem do seu GitHub vira um monstrinho original que evolui com o código. Monte seu time, batalhe com a galera e suba no ranking.">
+  <meta property="og:url" content="https://grafdev.amaronetto.com.br/monstrinhos">
   <meta property="og:image" content="https://grafdev.amaronetto.com.br/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Monstrinhos das linguagens | GrafDev">
+  <meta property="og:image:alt" content="Monstrinhos das linguagens do GitHub | GrafDev">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Monstrinhos das linguagens | GrafDev">
-  <meta name="twitter:description" content="Conheça as criaturas do GrafDev: cada linguagem do GitHub vira um monstrinho que evolui de Ovo a Lendário conforme o seu código.">
+  <meta name="twitter:title" content="Monstrinhos das linguagens do GitHub | GrafDev">
+  <meta name="twitter:description" content="Cada linguagem do seu GitHub vira um monstrinho original que evolui com o código. Monte seu time, batalhe com a galera e suba no ranking.">
   <meta name="twitter:image" content="https://grafdev.amaronetto.com.br/og-image.png">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/brand/ctrl3-icone.svg">
@@ -43,6 +43,50 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Sora:wght@600;700&amp;display=swap">
   <link rel="stylesheet" href="/assets/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ctrl3.com.br/#org",
+      "name": "CTRL+3",
+      "url": "https://ctrl3.com.br",
+      "logo": "https://grafdev.amaronetto.com.br/brand/ctrl3-icone.svg",
+      "email": "contato@ctrl3.com.br",
+      "telephone": "+55-21-2941-0844",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Itaguaí",
+        "addressRegion": "RJ",
+        "addressCountry": "BR"
+      },
+      "sameAs": [
+        "https://ctrl3.com.br",
+        "https://github.com/amaro-netto",
+        "https://amaronetto.com.br"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://grafdev.amaronetto.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Monstrinhos",
+          "item": "https://grafdev.amaronetto.com.br/monstrinhos"
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -53,27 +97,63 @@
         <span>GrafDev</span>
       </a>
       <nav aria-label="Principal">
-        <a href="/#figurinha">Figurinha</a>
-        <a href="/monstros">Monstrinhos</a>
+        <a href="/grafico">Gráfico</a>
+        <a href="/card">Card</a>
+        <a href="/monstrinhos">Monstrinhos</a>
         <a href="/ranking">Ranking</a>
-        <a href="/#perguntas">Perguntas</a>
-        <a class="btn btn-primario" href="/#gerar">Gerar meu gráfico</a>
+        <a class="btn btn-primario" href="/#ferramentas">Começar</a>
       </nav>
     </div>
   </header>
 
-  <main id="conteudo" class="container texto" style="max-width:1120px">
-    <span class="rotulo">Temporada 2026</span>
-    <h1>Monstrinhos das linguagens</h1>
-    <p>Cada linguagem do seu GitHub vira uma criatura original do GrafDev. Ela evolui em 4 estágios conforme os bytes de código que você escreve nela: <strong>Ovo</strong>, <strong>Filhote</strong> (50 KB), <strong>Adulto</strong> (500 KB) e <strong>Lendário</strong> (5 MB). Chegar ao Lendário dá o selo de <strong>Mestre</strong> daquela linguagem.</p>
-    <p>As linguagens abaixo têm nome próprio. Todas as outras também ganham um monstrinho, desenhado a partir da cor e do elemento da linguagem.</p>
-    <form class="figurinha-form" action="/u" method="get" data-figurinha style="max-width:520px;margin-bottom:28px">
+  <main id="conteudo" class="container">
+    <section class="hero">
+      <span class="rotulo">Monstrinhos · Temporada 2026</span>
+      <h1>Seu código vira um <em>time de monstrinhos</em>.</h1>
+      <p>Cada linguagem dos seus repositórios choca um monstrinho original. Ele evolui conforme você programa, entra no seu time e luta nas batalhas.</p>
+      <form class="figurinha-form" action="/time" method="get" data-time>
+          <input type="hidden" name="form" value="1">
+          <label for="time-user" class="skip">Usuário do GitHub</label>
+          <input type="text" id="time-user" name="username" placeholder="seu usuário do GitHub" autocomplete="username" autocapitalize="off" spellcheck="false" required>
+          <button class="btn btn-primario" type="submit">Ver meu time</button>
+        </form>
+    </section>
+
+    <section aria-labelledby="titulo-evolucao">
+      <h2 id="titulo-evolucao">Evolução</h2>
+      <p>O estágio depende dos bytes de código naquela linguagem. Chegar ao Lendário dá o selo de Mestre da linguagem.</p>
+      <div class="estagios estagios-grandes"><figure><img src="/api/team?lang=JavaScript&amp;stage=0" alt="Ovo de JavaScript, estágio Ovo" width="120" height="120" loading="lazy"><figcaption><strong>Ovo</strong><br>menos de 50 KB</figcaption></figure><figure><img src="/api/team?lang=JavaScript&amp;stage=1" alt="Jotinha, estágio Filhote" width="120" height="120" loading="lazy"><figcaption><strong>Filhote</strong><br>50 KB · poder +8</figcaption></figure><figure><img src="/api/team?lang=JavaScript&amp;stage=2" alt="Jotarraio, estágio Adulto" width="120" height="120" loading="lazy"><figcaption><strong>Adulto</strong><br>500 KB · poder +16</figcaption></figure><figure><img src="/api/team?lang=JavaScript&amp;stage=3" alt="Jotávolt, estágio Lendário" width="120" height="120" loading="lazy"><figcaption><strong>Lendário</strong><br>5 MB · poder +30</figcaption></figure></div>
+    </section>
+
+    <section aria-labelledby="titulo-batalha" class="painel" style="margin:40px 0">
+      <h2 id="titulo-batalha">Batalha</h2>
+      <p>Seus 3 primeiros monstrinhos (as linguagens com mais código) enfrentam os 3 do adversário: 1º contra 1º, 2º contra 2º e 3º contra 3º. Poder = nível + bônus do estágio, e quem tem vantagem de elemento ganha mais 25%. Não tem sorteio: para virar o jogo, é só programar mais.</p>
+      <form class="figurinha-form" action="/api/batalha" method="get" data-batalha>
         <input type="hidden" name="form" value="1">
-      <label for="fig-user" class="skip">Usuário do GitHub</label>
-      <input type="text" id="fig-user" name="username" placeholder="seu usuário do GitHub" autocomplete="username" autocapitalize="off" spellcheck="false" required>
-      <button class="btn btn-primario" type="submit">Ver meu time</button>
-    </form>
-    <ul class="galeria">
+        <label for="batalha-a" class="skip">Seu usuário</label>
+        <input type="text" id="batalha-a" name="a" placeholder="seu usuário" autocapitalize="off" spellcheck="false" required>
+        <label for="batalha-b" class="skip">Adversário</label>
+        <input type="text" id="batalha-b" name="b" placeholder="adversário" autocapitalize="off" spellcheck="false" required>
+        <button class="btn btn-primario" type="submit">Batalhar</button>
+      </form>
+      <h3>Roda de elementos</h3>
+      <ul class="roda">
+        <li><span class="el" style="color:#ff8ad8">Pixel</span> dissipa <span class="el" style="color:#b9c8d8">Névoa</span><small>Golpe: Rajada de Pixels</small></li>
+        <li><span class="el" style="color:#b9c8d8">Névoa</span> enferruja <span class="el" style="color:#cfd6de">Metal</span><small>Golpe: Nuvem Densa</small></li>
+        <li><span class="el" style="color:#cfd6de">Metal</span> emperra <span class="el" style="color:#ffb347">Engrenagem</span><small>Golpe: Punho de Aço</small></li>
+        <li><span class="el" style="color:#ffb347">Engrenagem</span> lapida <span class="el" style="color:#7fd8ff">Cristal</span><small>Golpe: Giro Mecânico</small></li>
+        <li><span class="el" style="color:#7fd8ff">Cristal</span> ofusca <span class="el" style="color:#ffd34d">Estrela</span><small>Golpe: Lança de Cristal</small></li>
+        <li><span class="el" style="color:#ffd34d">Estrela</span> guia <span class="el" style="color:#8ef0b4">Vento</span><small>Golpe: Chuva de Estrelas</small></li>
+        <li><span class="el" style="color:#8ef0b4">Vento</span> embaralha <span class="el" style="color:#00d6c9">Código</span><small>Golpe: Ventania</small></li>
+        <li><span class="el" style="color:#00d6c9">Código</span> renderiza <span class="el" style="color:#ff8ad8">Pixel</span><small>Golpe: Loop Infinito</small></li>
+      </ul>
+      <p><a href="/ranking">Ver o ranking de times da temporada →</a></p>
+    </section>
+
+    <section aria-labelledby="titulo-galeria" style="padding-bottom:56px">
+      <h2 id="titulo-galeria">Galeria</h2>
+      <p>As linguagens abaixo têm nome próprio. Todas as outras também ganham um monstrinho, desenhado a partir da cor e do elemento da linguagem.</p>
+      <ul class="galeria">
       <li>
         <h3>JavaScript</h3>
         <p class="rotulo">Elemento Pixel</p>
@@ -206,7 +286,8 @@
         <div class="estagios"><div><img src="/api/team?lang=Lua&amp;stage=0" alt="Ovo de Lua, estágio Ovo" width="120" height="120" loading="lazy"><br>Ovo</div><div><img src="/api/team?lang=Lua&amp;stage=1" alt="Luazinha, estágio Filhote" width="120" height="120" loading="lazy"><br>Filhote</div><div><img src="/api/team?lang=Lua&amp;stage=2" alt="Luador, estágio Adulto" width="120" height="120" loading="lazy"><br>Adulto</div><div><img src="/api/team?lang=Lua&amp;stage=3" alt="Luárion, estágio Lendário" width="120" height="120" loading="lazy"><br>Lendário</div></div>
         <p>Luazinha → Luador → Luárion</p>
       </li>
-    </ul>
+      </ul>
+    </section>
   </main>
 
   <footer class="rodape">
@@ -252,7 +333,7 @@
     </div>
   </footer>
   <div class="cta-fixo">
-    <a class="btn btn-primario" href="/#gerar">Gerar meu gráfico</a>
+    <a class="btn btn-primario" href="/monstrinhos#time-user">Ver meu time</a>
   </div>
 
   <div class="cookies" id="cookies" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
