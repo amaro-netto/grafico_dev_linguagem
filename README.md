@@ -23,7 +23,7 @@
 
 <div align="center">
   <img src="public/brand/ctrl3-icone.svg" alt="Logo CTRL+3" width="110">
-  <h3>Gere um gráfico de radar com as linguagens do seu perfil do GitHub e cole no README: ele se atualiza sozinho.</h3>
+  <h3>Gere o gráfico de linguagens e a figurinha de dev do seu perfil do GitHub, para o README e o LinkedIn.</h3>
 
   <a href="https://grafdev.amaronetto.com.br/">
     <img src="https://grafdev.amaronetto.com.br/api/generate-chart?username=amaro-netto&theme=dark" alt="Linguagens mais usadas por amaro-netto no GitHub" width="460">
@@ -65,6 +65,8 @@ A imagem é gerada na hora por uma função serverless na Vercel, que consulta a
 * 🖼️ **SVG próprio:** imagem nítida em qualquer tela, fundo transparente e sem dependências npm.
 * 🙈 **Ocultar linguagens:** `hide=HTML,CSS` recalcula os percentuais sem elas.
 * 🧯 **Erros legíveis:** quando algo falha, a própria imagem explica o motivo em vez de aparecer quebrada.
+* 🃏 **Figurinha de dev:** card colecionável com nota de 30 a 99, classe, raridade e 6 atributos, em SVG e PNG.
+* 💼 **Pronto pro LinkedIn:** a página `/u/<usuario>` usa a própria figurinha como imagem de compartilhamento.
 * 🔐 **Sem login:** só dados públicos, nenhum token pedido ao usuário.
 
 <p>&nbsp;</p>
@@ -101,6 +103,8 @@ graph LR
 | Gráfico | SVG gerado em `lib/radar-svg.js` | Desenho do radar, rótulos, escala e "Outras" |
 | Dados | API REST do GitHub | Lista de repositórios e bytes por linguagem |
 | Frontend | HTML, CSS e JavaScript puro | Gerador, prévia ao vivo e cópia do código |
+| Figurinha | `lib/card-score.js`, `lib/card-svg.js` | Nota, classe, raridade e desenho do card |
+| PNG | `@resvg/resvg-js` + fontes em `fonts/` | Converte o SVG da figurinha em PNG |
 | Métricas | Vercel Web Analytics | Visitas, carregado só após consentimento |
 | Testes | `node --test` | Validação, agregação e renderização |
 
@@ -111,13 +115,20 @@ graph LR
 ```bash
 grafico_dev_linguagem/
 ├── api/
+│   ├── card.js               # 🃏 Figurinha em SVG ou PNG (card, og, post)
 │   ├── generate-chart.js     # 🖼️ Rota que devolve o radar em SVG
-│   └── languages.js          # 📊 Rota que devolve as linguagens em JSON
+│   ├── languages.js          # 📊 Rota que devolve as linguagens em JSON
+│   └── u.js                  # 💼 Página /u/<usuario> renderizada no servidor
+├── fonts/                    # 🔤 Inter, Sora e JetBrains Mono (OFL) para o PNG
 ├── lib/
+│   ├── card-data.js          # 🧩 Junta perfil, linguagens, nota e foto
+│   ├── card-score.js         # 🧮 Regras de nota, classe e raridade
+│   ├── card-svg.js           # 🎨 Desenho da figurinha
 │   ├── chart-data.js         # 🧩 Lê os parâmetros e separa top N e "Outras"
 │   ├── error-svg.js          # 🧯 Imagem SVG de erro
 │   ├── github.js             # 🐙 Busca na API do GitHub, paginação e cache
 │   ├── radar-svg.js          # 🎨 Renderizador do radar e temas
+│   ├── figurinha-template.js # 📄 HTML base da página /u
 │   └── validate.js           # ✅ Validação de usuário, cores e opções
 ├── public/
 │   ├── assets/               # 💅 site.css, app.js (gerador) e consent.js (cookies)
@@ -198,7 +209,24 @@ sequenceDiagram
 * Prévia ao vivo e código pronto em Markdown, HTML ou só a URL.
 * Link para a página `/obrigado` com o passo a passo de como colar no perfil.
 
-### **4. 📊 API em JSON**
+### **4. 🃏 Figurinha de dev**
+
+* `GET /api/card?username=amaro-netto` devolve o card 600×840 em SVG.
+* `layout=og` (1200×630) e `layout=post` (1080×1350), com `format=png` para o LinkedIn e `download=1` para baixar.
+* Página `/u/amaro-netto` com o card, os atributos explicados, botão de compartilhar no LinkedIn, texto pronto para o post e Markdown para o README.
+
+| Atributo | O que mede | Peso na nota |
+| :--- | :--- | :---: |
+| `COD` Código | Volume de código em bytes (escala logarítmica) | 25% |
+| `ATV` Atividade | Repositórios com push nos últimos 90 dias | 20% |
+| `VAR` Variedade | Linguagens com pelo menos 1% do código | 15% |
+| `POP` Popularidade | Estrelas recebidas + seguidores | 15% |
+| `EXP` Experiência | Anos desde a criação da conta | 15% |
+| `REP` Repositórios | Repositórios próprios com código | 10% |
+
+**Raridade:** Bronze até 64 · Prata 65 a 77 · Ouro 78 a 87 · Lendária a partir de 88.
+
+### **5. 📊 API em JSON**
 
 * `GET /api/languages?username=amaro-netto` devolve `top`, `others`, `languages`, `repoCount` e `totalBytes`, com CORS liberado.
 
@@ -210,6 +238,7 @@ sequenceDiagram
 | :--- | :--- | :--- |
 | Repositórios do usuário | `GET /users/{user}/repos?type=owner&sort=pushed` | Lista até 300 repositórios |
 | Linguagens do repositório | `GET /repos/{owner}/{repo}/languages` | Bytes de código por linguagem |
+| Perfil do usuário | `GET /users/{user}` | Nome, foto, seguidores e data da conta (figurinha) |
 
 ### **Requisitos**
 
@@ -258,6 +287,7 @@ vercel dev
 | Variável | Descrição | Obrigatória |
 | :--- | :--- | :---: |
 | `GITHUB_PAT` | Token do GitHub para subir o limite da API para 5.000 chamadas/hora | — (recomendada em produção) |
+| `SITE_URL` | Endereço público usado nos links da página `/u` (padrão `https://grafdev.amaronetto.com.br`) | — |
 
 ### **Portas**
 
@@ -314,7 +344,10 @@ curl -s "https://grafdev.amaronetto.com.br/api/languages?username=amaro-netto"
 
 ## 🧭 **Próximos Passos**
 
-- [ ] Cores oficiais de cada linguagem (padrão Linguist) como opção de tema.
+- [ ] **Fase 2:** monstrinhos originais por linguagem (SVG procedural) que evoluem em 4 estágios conforme os bytes.
+- [ ] **Fase 2:** insígnias por conquista (Poliglota, Maratonista, Veterano, Open Source) e selos de mestre por linguagem.
+- [ ] **Fase 3:** duelo entre dois perfis (`/duelo?a=&b=`), ranking por linguagem e temporadas, com opt-in.
+- [ ] Cores oficiais de cada linguagem (padrão Linguist) como opção de tema do radar.
 - [ ] Opção de contar também repositórios de organizações.
 - [ ] Versão em barras horizontais além do radar.
 - [ ] Página de exemplos com combinações de temas.
@@ -342,9 +375,9 @@ A versão atual gera o SVG no próprio servidor, valida tudo o que chega pela UR
 
 ## 📸 **Prévia do Projeto**
 
-| Página do gerador | No celular | Temas |
-| :---: | :---: | :---: |
-| <img src="docs/img/pagina-gerador.png" alt="Página do gerador do GrafDev no computador" width="300"> | <img src="docs/img/pagina-celular.png" alt="Página do GrafDev no celular" width="150"> | <img src="docs/img/temas.png" alt="Os quatro temas do gráfico de radar" width="300"> |
+| Página do gerador | No celular | Temas | Figurinha |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/img/pagina-gerador.png" alt="Página do gerador do GrafDev no computador" width="300"> | <img src="docs/img/pagina-celular.png" alt="Página do GrafDev no celular" width="150"> | <img src="docs/img/temas.png" alt="Os quatro temas do gráfico de radar" width="300"> | <img src="public/brand/figurinha-exemplo.png" alt="Exemplo de figurinha de dev" width="180"> |
 
 <p>&nbsp;</p>
 
@@ -355,7 +388,7 @@ Este sistema foi arquitetado e desenvolvido do zero, sob medida, para a **CTRL+3
 - **Desenvolvimento e Arquitetura:** Amaro Amarante da Silva Netto / [amaro-netto](https://github.com/amaro-netto)
 - **Empresa responsável:** CTRL+3 · [ctrl3.com.br](https://ctrl3.com.br) · contato@ctrl3.com.br · (21) 2941-0844
 - **Contato do autor:** contato@amaronetto.com.br · [amaronetto.com.br](https://amaronetto.com.br)
-- **Stack Tecnológica:** Node.js 24, funções serverless da Vercel, SVG, HTML, CSS e JavaScript.
+- **Stack Tecnológica:** Node.js 24, funções serverless da Vercel, SVG, resvg (PNG), HTML, CSS e JavaScript.
 - **Licenciamento:** O uso, modificação e exploração deste software são de direito exclusivo da CTRL+3. A autoria intelectual da arquitetura de software permanece com o desenvolvedor original, conforme a legislação brasileira de direitos autorais de software (Lei 9.609/1998).
 
 ---

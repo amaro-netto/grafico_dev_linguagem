@@ -57,3 +57,22 @@
 
   document.querySelectorAll('[data-ano]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 })();
+
+// Formulários "Ver minha figurinha": vão direto para /u/<usuario>.
+(() => {
+  'use strict';
+  const RE = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
+  document.querySelectorAll('form[data-figurinha]').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      const input = form.querySelector('input[name=username]');
+      const user = input.value.trim().replace(/^@/, '');
+      event.preventDefault();
+      if (!RE.test(user)) {
+        input.setAttribute('aria-invalid', 'true');
+        input.focus();
+        return;
+      }
+      window.location.href = `/u/${encodeURIComponent(user)}`;
+    });
+  });
+})();

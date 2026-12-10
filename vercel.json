@@ -46,5 +46,22 @@
       "destination": "https://grafdev.amaronetto.com.br/$1",
       "permanent": true
     }
-  ]
+  ],
+  "rewrites": [
+    {
+      "source": "/u/:username",
+      "destination": "/api/u?username=:username"
+    },
+    {
+      "source": "/u",
+      "destination": "/api/u"
+    }
+  ],
+  "functions": {
+    "api/card.js": {
+      "includeFiles": "fonts/**",
+      "memory": 1024,
+      "maxDuration": 20
+    }
+  }
 }

@@ -1,6 +1,6 @@
 {
   "name": "grafdev-language-chart",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "description": "GrafDev: gráfico dinâmico das linguagens de um perfil do GitHub para usar no README.md. Um produto CTRL+3.",
   "author": "Amaro Amarante da Silva Netto <contato@amaronetto.com.br> (https://amaronetto.com.br)",
@@ -16,6 +16,9 @@
   "main": "api/generate-chart.js",
   "scripts": {
     "test": "node --test"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2"
   },
   "engines": {
     "node": "24.x"

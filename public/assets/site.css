@@ -167,3 +167,30 @@ code { font-family: var(--font-mono); font-size: .9em; background: var(--grafite
   .autor-logo { margin: 0 auto; }
   .topo .btn { padding: 8px 14px; min-height: 40px; }
 }
+
+/* Figurinha do dev */
+.figurinha-chamada { display: grid; grid-template-columns: 1fr 300px; gap: 32px; align-items: center; background: var(--grafite-2); border: 1px solid var(--grafite-3); border-radius: var(--raio); padding: 32px; margin-bottom: 56px; }
+.figurinha-chamada p { color: #c9d1db; }
+.figurinha-chamada img { border-radius: 18px; transform: rotate(3deg); box-shadow: 0 18px 40px rgba(0, 0, 0, .45); }
+.figurinha-form { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.figurinha-form input[type=text] { flex: 1 1 220px; width: auto; }
+.fig-pagina { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 40px; padding: 40px 0; align-items: start; }
+.fig-card img { width: 100%; height: auto; border-radius: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, .5); }
+.fig-info h1 { font-family: var(--font-titulo); font-size: clamp(30px, 4vw, 44px); line-height: 1.15; margin: 8px 0 4px; }
+.fig-resumo { font-size: 20px; color: var(--turquesa); font-weight: 600; margin: 0 0 18px; }
+.fig-atributos { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 8px; }
+.fig-atributos li { display: grid; grid-template-columns: 44px 48px 1fr; align-items: baseline; gap: 6px; }
+.fig-atributos strong { font-family: var(--font-titulo); font-size: 22px; }
+.fig-atributos abbr { font-family: var(--font-mono); color: var(--turquesa); text-decoration: none; letter-spacing: .08em; }
+.fig-atributos span { color: #c9d1db; font-size: 14px; }
+.fig-copiar { margin-top: 20px; }
+.fig-copiar .btn { justify-self: start; }
+.fig-outra { padding-bottom: 56px; }
+.fig-outra details { margin-top: 20px; background: var(--grafite-2); border: 1px solid var(--grafite-3); border-radius: 12px; padding: 14px 18px; }
+.fig-outra summary { cursor: pointer; font-weight: 600; }
+.fig-outra details p { color: #c9d1db; }
+@media (max-width: 860px) {
+  .figurinha-chamada, .fig-pagina { grid-template-columns: 1fr; }
+  .figurinha-chamada img { max-width: 260px; margin-inline: auto; }
+  .fig-card { max-width: 380px; margin-inline: auto; }
+}

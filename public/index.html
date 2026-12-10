@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://grafdev.amaronetto.com.br/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="GrafDev: gráfico de radar com as linguagens de um perfil do GitHub">
+  <meta property="og:image:alt" content="GrafDev: gráfico das suas linguagens do GitHub">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="GrafDev: gráfico das suas linguagens do GitHub">
   <meta name="twitter:description" content="Gere grátis um gráfico de radar com as linguagens do seu perfil do GitHub e cole no README. Atualiza sozinho. Um produto CTRL+3.">
@@ -177,6 +177,7 @@
         <span>GrafDev</span>
       </a>
       <nav aria-label="Principal">
+        <a href="/#figurinha">Figurinha</a>
         <a href="/#como-funciona">Como funciona</a>
         <a href="/#perguntas">Perguntas</a>
         <a class="btn btn-primario" href="/#gerar">Gerar meu gráfico</a>
@@ -260,6 +261,21 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <section id="figurinha" class="container figurinha-chamada" aria-labelledby="titulo-figurinha">
+      <div>
+        <span class="rotulo">Novo · Temporada 2026</span>
+        <h2 id="titulo-figurinha">Sua figurinha de dev, pronta pro LinkedIn</h2>
+        <p>Nota geral de 0 a 99, classe (Front, Back, Full Stack, Dados...), raridade Bronze, Prata, Ouro ou Lendária e seus atributos de código. Compare com a galera e poste no feed.</p>
+        <form class="figurinha-form" action="/u" method="get" data-figurinha>
+        <input type="hidden" name="form" value="1">
+          <label for="fig-user" class="skip">Usuário do GitHub</label>
+          <input type="text" id="fig-user" name="username" placeholder="seu usuário do GitHub" autocomplete="username" autocapitalize="off" spellcheck="false" required>
+          <button class="btn btn-primario" type="submit">Ver minha figurinha</button>
+        </form>
+      </div>
+      <img src="/brand/figurinha-exemplo.png" alt="Exemplo de figurinha do GrafDev: nota 81, Full Stack, raridade Ouro" width="300" height="420" loading="lazy">
     </section>
 
     <section id="como-funciona" class="container" aria-labelledby="titulo-como">
