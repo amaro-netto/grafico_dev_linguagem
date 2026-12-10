@@ -1,84 +1,366 @@
-# Gerador de Gráfico de Radar de Linguagens GitHub
+<!--
+  @project GrafDev · Gráfico de Linguagens GitHub (grafico_dev_linguagem)
+  @module Documentação do repositório (README)
+  @author amaro-netto / Amaro Amarante da Silva Netto
+  @company CTRL+3 · ctrl3.com.br (desenvolvedor da empresa)
+  @contact contato@amaronetto.com.br
+  @date 10/12/2026
+  * Direitos patrimoniais: CTRL+3. Ficam resguardados os direitos morais do
+  * autor original, sendo vedada a remoção deste aviso (Lei 9.609/1998).
+-->
+# GrafDev — Gráfico de Linguagens do GitHub
 
+![Node.js](https://img.shields.io/badge/Node.js-24.x-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES2023-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![SVG](https://img.shields.io/badge/SVG-Pr%C3%B3prio-FFB13B?style=for-the-badge&logo=svg&logoColor=black)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Chart.js](https://img.shields.io/badge/Chart.js-FF6384?style=for-the-badge&logo=chartdotjs&logoColor=white)
-![quickchart-js](https://img.shields.io/badge/quickchart.js-007ACC?style=for-the-badge&logo=javascript&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
-![Em Andamento](https://img.shields.io/badge/status-em%20andamento-yellow?style=for-the-badge)
+![Vercel](https://img.shields.io/badge/Vercel-Serverless-000000?style=for-the-badge&logo=vercel&logoColor=white)
+![GitHub API](https://img.shields.io/badge/GitHub-REST%20API-181717?style=for-the-badge&logo=github&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Em%20Produ%C3%A7%C3%A3o-brightgreen?style=for-the-badge)
 
-## Gráfico
+<p>&nbsp;</p>
 
 <div align="center">
-  
-![Gráfico de Linguagens GitHub para amaro-netto](https://grafdev.vercel.app/api/generate-chart?username=amaro-netto&lineColor=ffffff&fillColor=00b3ff&pointColor=1100ff&textColor=ffffff&gridColor=007BFF&angleLineColor=007bff)
+  <img src="public/brand/ctrl3-icone.svg" alt="Logo CTRL+3" width="110">
+  <h3>Gere um gráfico de radar com as linguagens do seu perfil do GitHub e cole no README: ele se atualiza sozinho.</h3>
 
-**Outras linguagens detectadas:** `Java`, `Nix`, `Shell`, `Dockerfile`, `Kotlin`
+  <a href="https://grafdev.amaronetto.com.br/">
+    <img src="https://grafdev.amaronetto.com.br/api/generate-chart?username=amaro-netto&theme=dark" alt="Linguagens mais usadas por amaro-netto no GitHub" width="460">
+  </a>
 </div>
 
-##
+<p>&nbsp;</p>
 
-## 📝 Descrição do Projeto
+### **Índice**
 
-Este projeto é uma ferramenta interativa que permite visualizar as linguagens de programação mais utilizadas em um perfil do GitHub através de um gráfico de radar dinâmico.Além do gráfico principal, ele lista outras linguagens detectadas como tags, oferecendo uma visão abrangente do seu portfólio de código.
+1. [📝 Descrição do Projeto](#-descrição-do-projeto)
+2. [⚙️ Arquitetura e Tecnologias](#️-arquitetura-e-tecnologias)
+3. [📁 Estrutura do Projeto](#-estrutura-do-projeto)
+4. [🔄 Fluxo de Funcionamento](#-fluxo-de-funcionamento)
+5. [🚀 Funcionalidades](#-funcionalidades)
+6. [📡 Integração com a API do GitHub](#-integração-com-a-api-do-github)
+7. [💻 Como Executar o Projeto](#-como-executar-o-projeto)
+8. [🌐 Domínio e Publicação](#-domínio-e-publicação)
+9. [🔒 Segurança e LGPD](#-segurança-e-lgpd)
+10. [🛠️ Solução de Problemas](#️-solução-de-problemas)
+11. [🧭 Próximos Passos](#-próximos-passos)
+12. [👥 Equipe do Projeto](#-equipe-do-projeto)
+13. [✅ Conclusão](#-conclusão)
+14. [📸 Prévia do Projeto](#-prévia-do-projeto)
+15. [⚖️ Autoria e Direitos de Uso](#️-autoria-e-direitos-de-uso)
 
-A aplicação também gera um código Markdown que pode ser facilmente copiado e colado no seu arquivo `README.md` de perfil do GitHub, permitindo que você compartilhe suas estatísticas de linguagens com o mundo!
+<p>&nbsp;</p>
 
-## 🚀 Como Funciona
+## 📝 **Descrição do Projeto**
 
-O projeto é dividido em duas partes principais para oferecer a melhor experiência:
+O **GrafDev** é uma ferramenta gratuita que transforma os repositórios públicos de um perfil do GitHub num **gráfico de radar** com as linguagens mais usadas, medido em **bytes de código**, do mesmo jeito que o GitHub calcula. O resultado é uma imagem SVG que pode ser colada no `README.md` do perfil, com as demais linguagens listadas logo abaixo do radar.
 
-1.  **Aplicação Web (Front-end):**
+A imagem é gerada na hora por uma função serverless na Vercel, que consulta a API do GitHub, soma as linguagens e desenha o SVG sem depender de serviços externos de gráficos. Como o código colado no README aponta para essa função, o gráfico acompanha os novos projetos sem nenhuma ação manual. A ideia nasceu dos "troféus" e "stats" dinâmicos de perfil, com foco só nas linguagens e num visual personalizável.
 
-    * Desenvolvida em **HTML**, **CSS** e **JavaScript** puro.
+### **Principais Diferenciais**
 
-    * Utiliza a biblioteca **Chart.js** para renderizar o gráfico de radar no navegador.
+* 🔄 **Atualização automática:** o README mostra dados de no máximo 1 hora atrás.
+* 🎨 **Temas prontos:** `classic`, `light`, `dark` e `ctrl3`, além de cada cor ajustável em hexadecimal.
+* 🖼️ **SVG próprio:** imagem nítida em qualquer tela, fundo transparente e sem dependências npm.
+* 🙈 **Ocultar linguagens:** `hide=HTML,CSS` recalcula os percentuais sem elas.
+* 🧯 **Erros legíveis:** quando algo falha, a própria imagem explica o motivo em vez de aparecer quebrada.
+* 🔐 **Sem login:** só dados públicos, nenhum token pedido ao usuário.
 
-    * Permite que o usuário digite um nome de usuário do GitHub.
+<p>&nbsp;</p>
 
-    * Busca os dados dos repositórios do usuário na API do GitHub.
+## ⚙️ **Arquitetura e Tecnologias**
 
-    * Processa as linguagens por **bytes de código** (uma métrica mais precisa do volume de código).
+```mermaid
+graph LR
+  subgraph Navegador
+    P["Página do gerador<br/>public/index.html"]
+    R[README no GitHub]
+  end
+  subgraph Vercel
+    A1["/api/generate-chart<br/>SVG"]
+    A2["/api/languages<br/>JSON"]
+    L["lib/github.js<br/>cache 1h"]
+    S["lib/radar-svg.js"]
+  end
+  G[(API REST do GitHub)]
+  P -->|fetch| A2
+  P -->|prévia img| A1
+  R -->|img| A1
+  A1 --> L
+  A2 --> L
+  A1 --> S
+  L -->|repos + languages| G
+```
 
-    * Exibe as 5 linguagens mais usadas no gráfico de radar e as demais como tags.
+#### **Tecnologias Utilizadas**
 
-    * Gera um código Markdown que inclui uma imagem Base64 do gráfico.
-    **Atenção:** Esta imagem Base64 é estática e pode deixar o `README.md` pesado.
+| Camada | Tecnologia | Função |
+| :--- | :--- | :--- |
+| Backend | Node.js 24.x (funções serverless da Vercel) | Endpoints `/api/generate-chart` e `/api/languages` |
+| Gráfico | SVG gerado em `lib/radar-svg.js` | Desenho do radar, rótulos, escala e "Outras" |
+| Dados | API REST do GitHub | Lista de repositórios e bytes por linguagem |
+| Frontend | HTML, CSS e JavaScript puro | Gerador, prévia ao vivo e cópia do código |
+| Métricas | Vercel Web Analytics | Visitas, carregado só após consentimento |
+| Testes | `node --test` | Validação, agregação e renderização |
 
-## Como usar:
+<p>&nbsp;</p>
 
-Acesse: https://grafdev.vercel.app/
+## 📁 **Estrutura do Projeto**
 
-<img width="1366" height="1568" alt="screencapture-grafdev-vercel-app-2025-07-21-17_38_35" src="https://github.com/user-attachments/assets/5a430b0d-8b6e-4ebb-8817-e95776e78643" />
+```bash
+grafico_dev_linguagem/
+├── api/
+│   ├── generate-chart.js     # 🖼️ Rota que devolve o radar em SVG
+│   └── languages.js          # 📊 Rota que devolve as linguagens em JSON
+├── lib/
+│   ├── chart-data.js         # 🧩 Lê os parâmetros e separa top N e "Outras"
+│   ├── error-svg.js          # 🧯 Imagem SVG de erro
+│   ├── github.js             # 🐙 Busca na API do GitHub, paginação e cache
+│   ├── radar-svg.js          # 🎨 Renderizador do radar e temas
+│   └── validate.js           # ✅ Validação de usuário, cores e opções
+├── public/
+│   ├── assets/               # 💅 site.css, app.js (gerador) e consent.js (cookies)
+│   ├── brand/                # 🏷️ Logos oficiais CTRL+3 e Amaro Netto
+│   ├── index.html            # 🏠 Página do gerador
+│   ├── obrigado.html         # 🙏 Como colar no perfil
+│   ├── privacidade.html      # 🔒 Política de privacidade
+│   ├── termos.html           # 📜 Termos de uso
+│   ├── 404.html              # 🧭 Página não encontrada
+│   ├── robots.txt            # 🤖 Regras para buscadores e robôs de IA
+│   ├── sitemap.xml           # 🗺️ Páginas públicas
+│   └── og-image.png          # 🖼️ Imagem de compartilhamento
+├── test/                     # 🧪 Testes com node --test
+├── docs/img/                 # 📸 Capturas usadas neste README
+├── vercel.json               # ⚙️ URLs limpas, headers e redirecionamento
+├── AUTHORS.md                # ⚖️ Autoria
+└── package.json              # 📦 Scripts e versão do Node
+```
 
+<p>&nbsp;</p>
 
+## 🔄 **Fluxo de Funcionamento**
 
-2.  **Função Serverless (Backend para Imagem Dinâmica):**
+```mermaid
+sequenceDiagram
+  participant R as README / Página
+  participant F as /api/generate-chart
+  participant C as Cache (1h)
+  participant G as API do GitHub
+  R->>F: GET ?username=amaro-netto&theme=dark
+  F->>F: Valida usuário, cores e opções
+  F->>C: Já tenho as linguagens?
+  alt Cache vazio ou vencido
+    F->>G: /users/:user/repos (até 3 páginas)
+    F->>G: /repos/:repo/languages (8 por vez)
+    G-->>F: Bytes por linguagem
+    F->>C: Guarda por 1 hora
+  end
+  F->>F: Oculta linguagens, separa top N e desenha o SVG
+  F-->>R: image/svg+xml (cache da CDN por 1h)
+```
 
-    * Para ter uma imagem do gráfico que se atualiza automaticamente no seu `README.md` (como os troféus do GitHub), é necessário um pequeno servidor (função serverless) rodando em plataformas como **Vercel** ou **Netlify Functions**.
+### **Detalhamento**
 
-    * Este servidor utiliza **Node.js** com bibliotecas como **quickchart-js** para gerar o gráfico, injetar os dados do GitHub (buscados no servidor), e retornar a imagem diretamente.
+1. **Validação:** o usuário precisa seguir a regra do GitHub (até 39 caracteres, letras, números e hífen). Cores inválidas voltam ao padrão do tema.
+2. **Coleta:** lê até 300 repositórios do próprio usuário, ignora forks e repositórios vazios, a menos que `forks=true`.
+3. **Agregação:** soma os bytes de cada linguagem e calcula os percentuais. Com `hide`, os percentuais são recalculados.
+4. **Desenho:** o radar usa de 3 a 8 eixos, com escala em degraus redondos (10 em 10 até 50%, depois 20 em 20).
+5. **Cache:** o resultado fica 1 hora em memória e 1 hora na CDN da Vercel, o que poupa o limite da API do GitHub.
 
-    * Dessa forma, o código Markdown no seu `README.md` será um link simples para essa função serverless, e a imagem será sempre atualizada.
+<p>&nbsp;</p>
 
-## 🛠️ Tecnologias Utilizadas
+## 🚀 **Funcionalidades**
 
-* **HTML5:** Estrutura da aplicação web.
-* **CSS3:** Estilização e responsividade.
-* **JavaScript (ES6+):** Lógica principal, interação com a API do GitHub e manipulação do DOM
-* **Chart.js:** Biblioteca JavaScript para criação de gráficos.
-* **API do GitHub:** Fonte dos dados de repositórios e linguagens.
-* **Node.js:** (Para a função serverless de geração de imagem dinâmica)
-* **quickchart-js:** (Para a função serverless, para gerar o gráfico dinamicamente)
+### **1. 🖼️ Imagem para o README**
 
-## ✨ Inspiração
+* Radar em SVG com nome e percentual de cada linguagem.
+* Linha "Outras: ..." com as demais linguagens, sempre atualizada.
+* Fundo transparente ou sólido, título personalizado.
 
-A inspiração para este projeto veio da popularidade dos "status" e "troféus" dinâmicos de perfil no GitHub, como o `github-profile-trophy.vercel.app`.
-A ideia foi criar uma ferramenta semelhante, focada especificamente nas estatísticas de linguagens, mas com a flexibilidade de ser um projeto que pode ser facilmente compreendido e modificado por desenvolvedores.
-A meta era transformar dados brutos da API do GitHub em uma visualização atraente e compartilhável, incentivando a personalização de perfis.
+### **2. ⚙️ Parâmetros da URL**
 
-## 📄 Quer Contribuir:
+| Parâmetro | Exemplo | Efeito |
+| :--- | :--- | :--- |
+| `username` | `amaro-netto` | Usuário do GitHub (obrigatório) |
+| `theme` | `classic`, `light`, `dark`, `ctrl3` | Tema pronto |
+| `lineColor`, `fillColor`, `pointColor`, `textColor`, `gridColor`, `angleLineColor` | `00d6c9` | Cores em hex, sobrescrevem o tema |
+| `bg` | `transparent` ou `101820` | Fundo do cartão |
+| `count` | `3` a `8` | Linguagens no radar (padrão `5`) |
+| `others` | `false` | Esconde a linha "Outras" |
+| `hide` | `HTML,CSS` | Oculta linguagens |
+| `forks` | `true` | Inclui forks |
+| `title` | `Minhas linguagens` | Título personalizado |
 
-Faça um Fork do projeto ou adicione Issues para me ajudar
+### **3. 🧰 Página do gerador**
+
+* Formulário com validação e mensagens de erro em cada campo.
+* Prévia ao vivo e código pronto em Markdown, HTML ou só a URL.
+* Link para a página `/obrigado` com o passo a passo de como colar no perfil.
+
+### **4. 📊 API em JSON**
+
+* `GET /api/languages?username=amaro-netto` devolve `top`, `others`, `languages`, `repoCount` e `totalBytes`, com CORS liberado.
+
+<p>&nbsp;</p>
+
+## 📡 **Integração com a API do GitHub**
+
+| Recurso | Interface | Uso no sistema |
+| :--- | :--- | :--- |
+| Repositórios do usuário | `GET /users/{user}/repos?type=owner&sort=pushed` | Lista até 300 repositórios |
+| Linguagens do repositório | `GET /repos/{owner}/{repo}/languages` | Bytes de código por linguagem |
+
+### **Requisitos**
+
+* Um **Personal Access Token** do GitHub, sem nenhuma permissão marcada (só leitura pública), na variável `GITHUB_PAT`. Sem ele, o limite é de 60 chamadas por hora; com ele, 5.000.
+
+<p>&nbsp;</p>
+
+## 💻 **Como Executar o Projeto**
+
+### **Pré-requisitos**
+
+* **Node.js 24** ou mais novo.
+* **Vercel CLI** para rodar as funções localmente: `npm i -g vercel`.
+
+### **Instalação**
+
+```bash
+# 1. Clone o repositório
+git clone https://github.com/amaro-netto/grafico_dev_linguagem.git
+cd grafico_dev_linguagem
+
+# 2. Instale (não há dependências de produção, só gera o package-lock)
+npm install
+
+# 3. Rode os testes: devem aparecer "pass" em todos e "fail 0"
+npm test
+
+# 4. Crie o arquivo .env com o seu token (opcional, mas recomendado)
+echo "GITHUB_PAT=seu_token_aqui" > .env
+
+# 5. Suba o ambiente local da Vercel e abra http://localhost:3000
+vercel dev
+```
+
+### **Comandos do Dia a Dia**
+
+| Comando | O que faz |
+| :--- | :--- |
+| `npm test` | Roda os testes |
+| `vercel dev` | Sobe página e funções em `localhost:3000` |
+| `vercel` | Publica uma prévia |
+| `vercel --prod` | Publica em produção |
+
+### **Variáveis de Ambiente**
+
+| Variável | Descrição | Obrigatória |
+| :--- | :--- | :---: |
+| `GITHUB_PAT` | Token do GitHub para subir o limite da API para 5.000 chamadas/hora | — (recomendada em produção) |
+
+### **Portas**
+
+| Porta | Serviço |
+| :--- | :--- |
+| `3000` | `vercel dev` (página e funções) |
+
+<p>&nbsp;</p>
+
+## 🌐 **Domínio e Publicação**
+
+O endereço oficial é **https://grafdev.amaronetto.com.br**. Para configurar:
+
+1. Na Vercel, abra o projeto, depois **Settings → Domains**, e adicione `grafdev.amaronetto.com.br`.
+2. No DNS do domínio `amaronetto.com.br`, crie um registro **CNAME** `grafdev` apontando para `cname.vercel-dns.com`.
+3. Espere a Vercel mostrar **Valid Configuration**. O certificado HTTPS é emitido sozinho.
+4. O `vercel.json` redireciona (301) as páginas de `grafdev.vercel.app` para o domínio novo. As imagens em `/api/` continuam respondendo no endereço antigo, para não quebrar READMEs que já usam o link antigo.
+5. Ative o **Analytics** em **Settings → Analytics**.
+
+<p>&nbsp;</p>
+
+## 🔒 **Segurança e LGPD**
+
+| Aspecto | Implementação |
+| :--- | :--- |
+| Entrada do usuário | Usuário, cores, números e textos validados em `lib/validate.js` |
+| Saída SVG | Todo texto é escapado, o que impede injeção de código na imagem |
+| Token do GitHub | Só no servidor, via variável de ambiente; nunca vai ao navegador |
+| Limite da API | Paginação limitada, 8 chamadas simultâneas e cache de 1 hora |
+| Headers | `nosniff`, `HSTS`, `Referrer-Policy` e `Permissions-Policy` no `vercel.json` |
+| Dados pessoais | Só dados públicos do GitHub; nada é gravado em banco |
+| Cookies e métricas | Vercel Web Analytics (sem cookies) carregado só após o aceite no banner |
+| Transparência | Páginas `/privacidade` e `/termos` com contato do responsável |
+
+<p>&nbsp;</p>
+
+## 🛠️ **Solução de Problemas**
+
+| Sintoma | Causa provável | O que fazer |
+| :--- | :--- | :--- |
+| Imagem diz "Limite de requisições excedido" | Falta o `GITHUB_PAT` ou ele expirou | Crie um token novo e salve em **Settings → Environment Variables** |
+| Imagem diz "Usuário não encontrado" | Usuário digitado errado | Confira o login em `github.com/<usuario>` |
+| Linguagem nova não aparece | Cache de até 1 hora | Espere ou mude um parâmetro da URL para forçar nova consulta |
+| Deploy falha por versão do Node | Projeto configurado com Node antigo | Em **Settings → General**, use Node.js 24.x |
+| Gráfico antigo no README do GitHub | Cache do proxy de imagens do GitHub | Adicione `&v=2` ao fim da URL |
+
+```bash
+# Testar a API direto pelo terminal
+curl -I "https://grafdev.amaronetto.com.br/api/generate-chart?username=amaro-netto"
+curl -s "https://grafdev.amaronetto.com.br/api/languages?username=amaro-netto"
+```
+
+<p>&nbsp;</p>
+
+## 🧭 **Próximos Passos**
+
+- [ ] Cores oficiais de cada linguagem (padrão Linguist) como opção de tema.
+- [ ] Opção de contar também repositórios de organizações.
+- [ ] Versão em barras horizontais além do radar.
+- [ ] Página de exemplos com combinações de temas.
+
+<p>&nbsp;</p>
+
+## 👥 **Equipe do Projeto**
+
+<a href="https://github.com/amaro-netto" title="Amaro Netto">
+  <img width="180" src="https://github.com/user-attachments/assets/b7a3a1bf-304a-4974-b75f-1d620ad6ecf1" alt="Amaro Netto Soluções"/>
+</a>
+
+<p>&nbsp;</p>
+
+## ✅ **Conclusão**
+
+O GrafDev nasceu para mostrar, de forma visual e sempre atualizada, em quais linguagens um desenvolvedor realmente escreve código. A primeira versão dependia de um serviço externo de gráficos e chamava a API do GitHub direto do navegador, o que esbarrava no limite de 60 chamadas por hora e deixava imagens quebradas no README.
+
+A versão atual gera o SVG no próprio servidor, valida tudo o que chega pela URL, usa cache e mostra erros legíveis. Assim, quem cola o gráfico no perfil tem uma imagem leve, nítida e que se mantém em dia sozinha.
+
+> [!IMPORTANT]
+> Configure a variável `GITHUB_PAT` em produção. Sem ela, o limite de 60 chamadas por hora da API do GitHub se esgota com poucos usuários, e as imagens passam a mostrar o aviso de limite excedido.
+
+<p>&nbsp;</p>
+
+## 📸 **Prévia do Projeto**
+
+| Página do gerador | No celular | Temas |
+| :---: | :---: | :---: |
+| <img src="docs/img/pagina-gerador.png" alt="Página do gerador do GrafDev no computador" width="300"> | <img src="docs/img/pagina-celular.png" alt="Página do GrafDev no celular" width="150"> | <img src="docs/img/temas.png" alt="Os quatro temas do gráfico de radar" width="300"> |
+
+<p>&nbsp;</p>
+
+## ⚖️ **Autoria e Direitos de Uso**
+
+Este sistema foi arquitetado e desenvolvido do zero, sob medida, para a **CTRL+3**.
+
+- **Desenvolvimento e Arquitetura:** Amaro Amarante da Silva Netto / [amaro-netto](https://github.com/amaro-netto)
+- **Empresa responsável:** CTRL+3 · [ctrl3.com.br](https://ctrl3.com.br) · contato@ctrl3.com.br · (21) 2941-0844
+- **Contato do autor:** contato@amaronetto.com.br · [amaronetto.com.br](https://amaronetto.com.br)
+- **Stack Tecnológica:** Node.js 24, funções serverless da Vercel, SVG, HTML, CSS e JavaScript.
+- **Licenciamento:** O uso, modificação e exploração deste software são de direito exclusivo da CTRL+3. A autoria intelectual da arquitetura de software permanece com o desenvolvedor original, conforme a legislação brasileira de direitos autorais de software (Lei 9.609/1998).
+
+---
+
+<div align="center">
+  <img src="public/brand/ctrl3-logo-negativo.svg" alt="CTRL+3" width="160"><br>
+  <strong>© 2026 GrafDev</strong> - Desenvolvido por <em>Amaro Netto</em> · Um produto CTRL+3.
+</div>
