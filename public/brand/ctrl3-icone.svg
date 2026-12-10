@@ -1,0 +1,10 @@
+<!--
+  @project CTRL+3 — Identidade Visual
+  @module Arquivo oficial do logotipo (svg/icone/favicon.svg)
+  @author amaro-netto / Amaro Amarante da Silva Netto
+  @contact contato@amaronetto.com.br
+  @date 09/11/2026
+  Direitos patrimoniais e de uso exclusivo: CTRL+3. Ficam resguardados os
+  direitos morais do autor original (Lei 9.609/1998).
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="CTRL+3"><title>CTRL+3</title><rect width="100" height="100" rx="18" fill="#101820"/><path fill="#00D6C9" d="M20.9 35.06L37.84 48.61C38.73 49.32 38.73 50.68 37.84 51.39L20.9 64.94C19.73 65.88 18 65.05 18 63.55L18 36.45C18 34.95 19.73 34.12 20.9 35.06ZM34.37 29.16L70.09 29.16C75.05 29.16 79.48 32.23 81.23 36.86C82.98 41.49 81.68 46.72 77.97 50C81.68 53.28 82.98 58.51 81.23 63.14C79.48 67.77 75.05 70.84 70.09 70.84L34.37 70.84L46.47 61.16L68.6 61.16C70.35 61.16 71.77 59.75 71.77 58C71.77 56.25 70.35 54.84 68.6 54.84L50.74 54.84C49.92 54.84 49.26 54.17 49.26 53.35L49.26 46.65C49.26 45.83 49.92 45.16 50.74 45.16L68.6 45.16C70.35 45.16 71.77 43.75 71.77 42C71.77 40.25 70.35 38.84 68.6 38.84L46.47 38.84Z"/></svg>
